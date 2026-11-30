@@ -72,7 +72,7 @@ test.describe('About Page', () => {
 
     await expect(journeySection.getByText(/apr 2023 - aug 2025/i)).toBeVisible();
     await expect(journeySection.getByRole('heading', { level: 3, name: /senior product engineer, ai-native.*cycloid/i })).toBeVisible();
-    await expect(journeySection.getByText('July 2026–present', { exact: true })).toBeVisible();
+    await expect(journeySection.getByText('Jul 2026 - present', { exact: true })).toBeVisible();
     await expect(journeySection.getByRole('heading', { level: 3, name: /dangz\.dev/i })).toBeVisible();
 
     await expect(journeySection.getByRole('heading', { level: 3 })).toHaveCount(7);

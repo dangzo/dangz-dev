@@ -7,7 +7,7 @@ test.describe('Blog Page', () => {
 
   test('heading and tagline section is visible', async ({ page }) => {
     await expect(page.getByRole('heading', { name: /all posts/i })).toBeVisible();
-    await expect(page.getByText(/frontend engineering/i)).toBeVisible();
+    await expect(page.getByText(/frontend engineering, full-stack delivery, and working with coding agents/i)).toBeVisible();
   });
 
   test('post list cards render core metadata', async ({ page }) => {

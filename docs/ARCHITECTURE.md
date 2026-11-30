@@ -1,6 +1,6 @@
 # Architecture
 
-dangz.dev is a portfolio and frontend engineering blog. The root package serves the Next.js App Router site; `studio/` manages Sanity content. Resolve `@/` from `src/`; read manifests for versions. Support mobile layouts, both themes, and accessible navigation.
+dangz.dev is a product engineering portfolio and blog. The root package serves the Next.js App Router site; `studio/` manages Sanity content. Resolve `@/` from `src/`; read manifests for versions. Support mobile layouts, both themes, and accessible navigation.
 
 ## Locate changes
 
@@ -31,7 +31,7 @@ dangz.dev is a portfolio and frontend engineering blog. The root package serves 
 
 ## Layout and assets
 
-Home and article recommendations share the blog feature’s `WritingPreview` cards; blog/topic listings use `PostCard`. `BlogFrame` places topic navigation above listings. Article headers use a centered 1152px limit; hero, prose, and bottom reactions align with the footer. Below 1280px the ToC is a disclosure above the reading column; wider layouts use a balanced `240px minmax(0, 1fr) 240px` frame with 32px gaps. The empty right rail balances the left sticky ToC. Keep the article image viewer provider wrapper-free so the reading region and recommendations remain separate frame grid items. Only its entry list scrolls, with overflow cues; active entries reveal inside the list without scrolling the document. Keyboard activation focuses the destination heading; Escape returns focus to the disclosure toggle. Headingless articles omit the ToC and retain a centered 70ch column.
+The Home featured article is a manual pin in [featuredPost](../src/features/home/data/featuredPost.ts), which also excludes it from Latest writing; update the pin when that post’s slug or cover changes or it is unpublished. Home and article recommendations share the blog feature’s `WritingPreview` cards; blog/topic listings use `PostCard`. `BlogFrame` places topic navigation above listings. Article headers use a centered 1152px limit; hero, prose, and bottom reactions align with the footer. Below 1280px the ToC is a disclosure above the reading column; wider layouts use a balanced `240px minmax(0, 1fr) 240px` frame with 32px gaps. The empty right rail balances the left sticky ToC. Keep the article image viewer provider wrapper-free so the reading region and recommendations remain separate frame grid items. Only its entry list scrolls, with overflow cues; active entries reveal inside the list without scrolling the document. Keyboard activation focuses the destination heading; Escape returns focus to the disclosure toggle. Headingless articles omit the ToC and retain a centered 70ch column.
 
 Bundled Latin Geist/Geist Mono/Roboto/Roboto Slab fonts use `next/font/local` to avoid build-time downloads and Google loader failures. Keep colocated source/license notes and theme fallback stacks.
 
