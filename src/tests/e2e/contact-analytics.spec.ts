@@ -167,7 +167,7 @@ test.describe('Contact analytics with the pinned real tracker and intercepted co
         const downloadPromise = page.waitForEvent('download');
         await controlLink(page, control).click();
         const download = await downloadPromise;
-        expect(download.suggestedFilename()).toBe('Daniele-Gazzelloni-Resume-2026.pdf');
+        expect(download.suggestedFilename()).toBe('Daniele-Gazzelloni-Resume-2027.pdf');
         expect(await download.failure()).toBeNull();
         const contents = await readFile((await download.path())!);
         expect(contents.subarray(0, 5).toString()).toBe('%PDF-');
@@ -271,7 +271,7 @@ test.describe('Contact analytics with the pinned real tracker and intercepted co
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('dialog').getByRole('link', { name: 'Download résumé', exact: true }).click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('Daniele-Gazzelloni-Resume-2026.pdf');
+    expect(download.suggestedFilename()).toBe('Daniele-Gazzelloni-Resume-2027.pdf');
     expect(await download.failure()).toBeNull();
     const contents = await readFile((await download.path())!);
     expect(contents.subarray(0, 5).toString()).toBe('%PDF-');

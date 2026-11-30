@@ -76,7 +76,7 @@ const links = {
   email: 'dangz.dev@gmail.com',
   github: 'https://github.com/dangzo',
   linkedin: 'https://www.linkedin.com/in/dangzo',
-  resumeURL: '/Daniele-Gazzelloni-Resume-2026.pdf',
+  resumeURL: '/Daniele-Gazzelloni-Resume-2027.pdf',
 };
 
 export {

@@ -64,7 +64,7 @@ test.describe('About Page', () => {
 
     const resumeBtn = journeySection.getByRole('link', { name: /download my resume/i });
     await expect(resumeBtn).toBeVisible();
-    await expect(resumeBtn).toHaveAttribute('href', /Daniele-Gazzelloni-Resume-2026\.pdf$/);
+    await expect(resumeBtn).toHaveAttribute('href', /Daniele-Gazzelloni-Resume-2027\.pdf$/);
 
     await expect(journeySection.getByRole('heading', { level: 3, name: /senior frontend engineer/i }).first()).toBeVisible();
     await expect(journeySection.getByRole('heading', { level: 3, name: /senior frontend developer/i })).toBeVisible();
