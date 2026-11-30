@@ -26,7 +26,10 @@ const sources = [
 ] as const;
 
 function discoveryLink(page: Page, source: Source, placement: Placement) {
-  return page.locator(`a[data-post-opened-source="${source}"][data-post-opened-placement="${placement}"]`).first();
+  // Home's featured card links to a real article outside the fixtures; home.spec covers its attributes.
+  const scope = source === 'home' ? page.getByRole('region', { name: 'Latest writing' }) : page;
+
+  return scope.locator(`a[data-post-opened-source="${source}"][data-post-opened-placement="${placement}"]`).first();
 }
 
 function routeOf(payload: Payload) {
