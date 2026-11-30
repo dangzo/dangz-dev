@@ -4,11 +4,11 @@ import ResumeDownloadButton from './ResumeDownloadButton';
 
 const { experience } = aboutMeData;
 
-function MyJourneySoFar() {
+function Experience() {
   return (
     <div className="mb-8 sm:mb-16 md:mb-20">
       <Heading as="h2" className="mb-6 sm:mb-0!">
-        My journey so far
+        Experience
       </Heading>
 
       <div className="hidden sm:block mb-4 md:mb-5 text-end">
@@ -21,9 +21,9 @@ function MyJourneySoFar() {
             key={`${item.company}-${item.period}`}
             className="rounded-xl border border-border-light/60 dark:border-border-dark/60 p-4 md:p-5"
           >
-            <Heading as="h3">
+            <Heading as="h3" className="flex-col! items-start! sm:flex-row! sm:items-center!">
               <span className="block sm:inline">{item.role}</span>
-              <span className="hidden sm:inline">&nbsp;-&nbsp;</span>
+              <span className="hidden sm:inline">&nbsp;·&nbsp;</span>
               <span className="block sm:inline text-primary-600 dark:text-primary-400">{item.company}</span>
             </Heading>
             <Text
@@ -40,4 +40,4 @@ function MyJourneySoFar() {
   );
 }
 
-export default MyJourneySoFar;
+export default Experience;

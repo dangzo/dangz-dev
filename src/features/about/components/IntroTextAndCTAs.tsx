@@ -1,38 +1,21 @@
 import { Heading, Text } from '@/components/ui';
 import IntroCTAs from './IntroCTAs';
 
-const devYears = new Date().getFullYear() - 2013;
-
-function IntroTextAndCTAs() {
+export default function IntroTextAndCTAs() {
   return (
-    <section className="max-w-3xl mx-auto mb-10 md:mb-14">
-      <Heading as="h1" className="mb-6">
-        <span className="block text-3xl md:text-4xl lg:text-6xl leading-loose">
-          Hi, I'm Daniele.
-        </span>
-        <span className="block text-2xl lg:text-4xl">
-          I help teams ship reliable frontend products.
-        </span>
-      </Heading>
-
+    <section className="mx-auto mb-10 max-w-3xl md:mb-14">
+      <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-accent-light dark:text-accent-dark">
+        Senior Product Engineer
+      </p>
+      <Heading as="h1">Hi, I’m Daniele.</Heading>
       <Text size="large">
-        Over the last { devYears } years, I&apos;ve &#32; worked across freelance, full-stack, and senior frontend roles, working with teams to architect, build, and plan features, bringing projects from idea to implementation.
+        I’ve been building software since 2013, from freelance projects and full-stack roles to leading frontend work in Vue, React and TypeScript.
+        Years of building interfaces taught me to look at every feature from the side of the people who use it.
       </Text>
-
       <Text size="large">
-        My proficiency spans <strong className="text-accent-dark">JavaScript</strong>,
-        <strong className="text-accent-dark">&nbsp;React</strong>,
-        <strong className="text-accent-dark">&nbsp;Vue</strong>,
-        <strong className="text-accent-dark">&nbsp;TypeScript</strong> and
-        <strong className="text-accent-dark">&nbsp;AI tools</strong>, which I use daily in my engineering workflow, but I&apos;m always exploring new technologies and approaches to stay up-to-date with the latest trends.
-      </Text>
-
-      <Text size="large">
-        I specialize in building frontend applications that are performant, accessible, and maintainable, with a focus on delivering high-quality user experiences.
+        These days I work full-stack with coding agents. I spend most of my time on product and UI/UX decisions, on keeping quality high, and on helping the rest of the team ship things users actually enjoy.
       </Text>
       <IntroCTAs />
     </section>
   );
 }
-
-export default IntroTextAndCTAs;

@@ -2,7 +2,7 @@ import { contactAnalytics } from '@/utils/contactAnalytics';
 import { Button, Heading, Text } from '@/components/ui';
 import { links } from '@/data/siteMetadata';
 
-async function LetsTalkFrontend() {
+function LetsTalk() {
   return (
     <div
       className="
@@ -13,15 +13,11 @@ async function LetsTalkFrontend() {
       "
     >
       <Heading as="h2" className="flex items-center justify-center mb-3">
-        Let&apos;s talk frontend
+        Let’s talk
       </Heading>
 
-      <Text className="mb-3 max-w-3xl mx-auto md:mb-5">
-        If you&apos;re working on a frontend project and think I could help, feel free to reach out.
-      </Text>
-
-      <Text className="mb-5 md:mb-6 max-w-3xl mx-auto">
-        I&apos;m always up for a good conversation about programming languages, frontend architecture, product direction, or the decisions that shape useful software.
+      <Text className="mx-auto mb-5 max-w-2xl md:mb-6">
+        I’d love to hear what you’re building, how your team works with coding agents, or what you thought of something you read here.
       </Text>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap items-center justify-center sm:pt-4">
@@ -59,4 +55,4 @@ async function LetsTalkFrontend() {
   );
 }
 
-export default LetsTalkFrontend;
+export default LetsTalk;

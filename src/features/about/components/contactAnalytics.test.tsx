@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 
 import { links } from '@/data/siteMetadata';
 import IntroCTAs from './IntroCTAs';
-import LetsTalkFrontend from './LetsTalkFrontend';
+import LetsTalk from './LetsTalk';
 import ResumeDownloadButton from './ResumeDownloadButton';
 
 vi.mock('next/link', () => import('@/tests/unit/mocks/nextLink'));
@@ -25,7 +25,7 @@ describe('About contact analytics', () => {
       ],
     },
     {
-      component: LetsTalkFrontend,
+      component: LetsTalk,
       placement: 'about_contact',
       controls: [
         { label: 'Email me', href: `mailto:${links.email}`, event: 'contact_clicked', properties: { channel: 'email' } },
