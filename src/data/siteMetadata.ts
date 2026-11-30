@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 
 const siteName = 'dangz.dev';
-const defaultPageTitle = 'Daniele Gazzelloni | Frontend Engineering Blog';
-const title = `${siteName} | ${defaultPageTitle}`;
-const description = 'Frontend engineering, AI-assisted development, and lessons from building across the stack.';
 const author = 'Daniele Gazzelloni';
+const title = `${author} · Senior Product Engineer`;
+const description = 'Daniele Gazzelloni is a Senior Product Engineer with a background in Vue, React and TypeScript. He writes about product decisions, frontend engineering, and building across the stack with coding agents.';
 const siteUrl = 'https://dangz.dev';
 
 const baseMetadata: Metadata = {
@@ -20,7 +19,10 @@ const baseMetadata: Metadata = {
   },
   description,
   keywords: [
-    'frontend development',
+    'senior product engineer',
+    'full-stack development',
+    'coding agents',
+    'spec-driven development',
     'react',
     'vue',
     'typescript',
@@ -30,7 +32,6 @@ const baseMetadata: Metadata = {
     'software engineering',
     'web performance',
     'scalable web apps',
-    'senior frontend engineer',
     'frontend architecture',
     'frontend best practices',
   ],
@@ -75,7 +76,7 @@ const links = {
   email: 'dangz.dev@gmail.com',
   github: 'https://github.com/dangzo',
   linkedin: 'https://www.linkedin.com/in/dangzo',
-  resumeURL: '/Daniele-Gazzelloni-Resume-2026.pdf',
+  resumeURL: '/Daniele-Gazzelloni-Resume-2027.pdf',
 };
 
 export {

@@ -1,6 +1,6 @@
 # dangz-dev
 
-Daniele Gazzelloni's portfolio and frontend engineering blog: [dangz.dev](https://dangz.dev/).
+Daniele Gazzelloni’s product engineering portfolio and blog at [dangz.dev](https://dangz.dev/).
 The root `blog` package runs Next.js, React, and TypeScript; the `studio/` Yarn workspace manages Sanity content.
 
 ## Getting started

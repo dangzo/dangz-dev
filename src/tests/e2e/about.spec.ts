@@ -7,15 +7,11 @@ test.describe('About Page', () => {
 
   test('main heading and intro CTA section', async ({ page }) => {
     const introSection = page.locator('section', {
-      has: page.getByRole('heading', { level: 1, name: /hi, i'm daniele/i }),
+      has: page.getByRole('heading', { level: 1, name: /hi, i[’']m daniele/i }),
     }).first();
 
-    await expect(introSection.getByRole('heading', { level: 1, name: /hi, i'm daniele/i })).toBeVisible();
-    await expect(introSection.getByText(/help teams ship reliable frontend products/i)).toBeVisible();
-    await expect(introSection.getByText(/over the last/i)).toBeVisible();
-    await expect(introSection.getByText(/react/i)).toBeVisible();
-    await expect(introSection.getByText(/vue/i)).toBeVisible();
-    await expect(introSection.getByText(/typescript/i)).toBeVisible();
+    await expect(introSection.getByRole('heading', { level: 1, name: /hi, i[’']m daniele/i })).toBeVisible();
+    await expect(introSection.getByText('Senior Product Engineer', { exact: true })).toBeVisible();
 
     const resumeBtn = introSection.getByRole('link', { name: /download my resume/i });
     await expect(resumeBtn).toBeVisible();
@@ -29,58 +25,54 @@ test.describe('About Page', () => {
 
   test('mobile section shortcuts bring the destination into view', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByRole('navigation', { name: 'About sections' }).getByRole('link', { name: 'Get in touch' }).click();
+    const shortcuts = page.getByRole('navigation', { name: 'About sections' });
+    await expect(shortcuts.getByRole('link')).toHaveText([
+      'How I work', 'Experience', 'Selected tools', 'Beyond the stack', 'Let’s talk',
+    ]);
+
+    await shortcuts.getByRole('link', { name: 'How I work' }).click();
+    await expect(page).toHaveURL(/#how-i-work$/);
+    const workflow = page.locator('#how-i-work');
+    await expect(workflow.getByRole('heading', { level: 2, name: 'How I work' })).toBeInViewport();
+    await expect(workflow.getByRole('heading', { level: 3 })).toHaveText([
+      'Get the full picture', 'Build and refine', 'Test and verify',
+    ]);
+
+    await shortcuts.getByRole('link', { name: 'Let’s talk' }).click();
     await expect(page).toHaveURL(/#contact$/);
     await expect(page.locator('#contact').getByRole('link', { name: 'Email me' })).toBeInViewport();
   });
 
-  test('tools i trust section', async ({ page }) => {
-    const toolsSection = page.locator('section', {
-      has: page.getByRole('heading', { level: 2, name: /tools i trust/i }),
-    }).first();
+  test('selected tools include product development, testing, and coding agents', async ({ page }) => {
+    const toolsSection = page.locator('#tools');
+    await expect(toolsSection.getByRole('heading', { level: 2, name: 'Selected tools' })).toBeVisible();
 
-    await expect(toolsSection.getByRole('heading', { level: 2, name: /tools i trust/i })).toBeVisible();
-    await expect(toolsSection.getByRole('heading', { level: 3, name: /frameworks & languages/i })).toBeVisible();
-    await expect(toolsSection.getByRole('heading', { level: 3, name: /testing, monitoring & quality assurance/i })).toBeVisible();
-    await expect(toolsSection.getByRole('heading', { level: 3, name: /cloud deployment/i })).toBeVisible();
-    await expect(toolsSection.getByRole('heading', { level: 3, name: /ai-assisted development/i })).toBeVisible();
-
-    await expect(toolsSection.getByText('Next.js')).toBeVisible();
-    await expect(toolsSection.getByText('Cypress')).toBeVisible();
-    await expect(toolsSection.getByText('Vercel')).toBeVisible();
-    await expect(toolsSection.getByText('Codex', { exact: true })).toBeVisible();
-
-    const aiAssistedDevelopmentTools = toolsSection
-      .getByRole('heading', { level: 3, name: /ai-assisted development/i })
-      .locator('xpath=following-sibling::ul');
-
-    await expect(aiAssistedDevelopmentTools.getByRole('listitem')).toHaveText([
-      'Claude Code',
-      'Cursor',
-      'Codex',
-      'GitHub Copilot',
+    await expect(toolsSection.getByRole('heading', { level: 3 })).toHaveText([
+      'Product & UI', 'Across the stack', 'Quality', 'Coding agents',
     ]);
-
-    await expect(toolsSection.getByRole('heading', { level: 3 })).toHaveCount(8);
+    await expect(toolsSection.getByRole('listitem').filter({ hasText: 'Coding agents' }).getByRole('listitem')).toHaveText([
+      'Claude Code', 'Codex',
+    ]);
   });
 
-  test('my journey so far section', async ({ page }) => {
+  test('experience timeline and résumé download', async ({ page }) => {
     const journeySection = page.locator('section', {
-      has: page.getByRole('heading', { level: 2, name: /my journey so far/i }),
+      has: page.getByRole('heading', { level: 2, name: 'Experience' }),
     }).first();
 
-    await expect(journeySection.getByRole('heading', { level: 2, name: /my journey so far/i })).toBeVisible();
+    await expect(journeySection.getByRole('heading', { level: 2, name: 'Experience' })).toBeVisible();
 
     const resumeBtn = journeySection.getByRole('link', { name: /download my resume/i });
     await expect(resumeBtn).toBeVisible();
-    await expect(resumeBtn).toHaveAttribute('href', /Daniele-Gazzelloni-Resume-2026\.pdf$/);
+    await expect(resumeBtn).toHaveAttribute('href', /Daniele-Gazzelloni-Resume-2027\.pdf$/);
 
     await expect(journeySection.getByRole('heading', { level: 3, name: /senior frontend engineer/i }).first()).toBeVisible();
     await expect(journeySection.getByRole('heading', { level: 3, name: /senior frontend developer/i })).toBeVisible();
     await expect(journeySection.getByRole('heading', { level: 3, name: /earlier roles/i })).toBeVisible();
 
     await expect(journeySection.getByText(/apr 2023 - aug 2025/i)).toBeVisible();
-    await expect(journeySection.getByRole('heading', { level: 3, name: /cycloid/i }).first()).toBeVisible();
+    await expect(journeySection.getByRole('heading', { level: 3, name: /senior product engineer, ai-native.*cycloid/i })).toBeVisible();
+    await expect(journeySection.getByText('Jul 2026 - present', { exact: true })).toBeVisible();
     await expect(journeySection.getByRole('heading', { level: 3, name: /dangz\.dev/i })).toBeVisible();
 
     await expect(journeySection.getByRole('heading', { level: 3 })).toHaveCount(7);
@@ -102,14 +94,9 @@ test.describe('About Page', () => {
     await expect(beyondSection.locator('strong').filter({ hasText: /^Italian$/ })).toBeVisible();
   });
 
-  test('let\'s talk frontend section', async ({ page }) => {
-    const letsTalkSection = page.locator('section', {
-      has: page.getByRole('heading', { level: 2, name: /let's talk frontend/i }),
-    }).first();
-
-    await expect(letsTalkSection.getByRole('heading', { level: 2, name: /let's talk frontend/i })).toBeVisible();
-    await expect(letsTalkSection.getByText(/working on a frontend project/i)).toBeVisible();
-    await expect(letsTalkSection.getByText(/good conversation about programming languages/i)).toBeVisible();
+  test('contact section offers email and profile links', async ({ page }) => {
+    const letsTalkSection = page.locator('#contact');
+    await expect(letsTalkSection.getByRole('heading', { level: 2, name: 'Let’s talk' })).toBeVisible();
 
     const emailBtn = letsTalkSection.getByRole('link', { name: /email me/i });
     await expect(emailBtn).toBeVisible();
