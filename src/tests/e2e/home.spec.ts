@@ -5,20 +5,50 @@ test.describe('Home Page', () => {
     await page.goto('/');
   });
 
-  test('hero section shows heading and intro copy', async ({ page }) => {
-    const heroSection = page.locator('article > div').first();
+  test('introduces Daniele and gives the featured AI article its own section', async ({ page }) => {
+    await expect(page.getByRole('heading', { level: 1, name: /^Hi, I[’']m Daniele\.$/ })).toBeVisible();
+    await expect(page.getByText('Senior Product Engineer', { exact: true })).toBeVisible();
+    await expect(page.getByText(/use coding agents to take features from the first spec to production/i)).toBeVisible();
 
-    await expect(heroSection.getByRole('heading', { level: 1, name: /hi, i'm daniele/i })).toBeVisible();
-    await expect(heroSection.getByText(/notes on engineering best practices/i)).toBeVisible();
-    await expect(heroSection.getByText(/deepen my understanding through writing/i)).toBeVisible();
+    const title = 'Software Engineering in the Era of AI';
+    const featured = page.getByRole('region', { name: title });
+    const latest = page.getByRole('region', { name: 'Latest writing' });
+    const readArticle = featured.getByRole('link', { name: `Read article: ${title}` });
+
+    await expect(featured.getByRole('heading', { level: 2, name: title })).toBeVisible();
+    await expect(featured.getByRole('img', { name: /deciding which AI tool to use/i })).toBeVisible();
+    await expect(readArticle).toHaveAttribute('href', '/blog/software-engineering-in-the-era-of-ai');
+    await expect(readArticle).toHaveAttribute('data-post-opened-source', 'home');
+    await expect(readArticle).toHaveAttribute('data-post-opened-placement', 'cta');
+    await expect(latest.getByRole('article').first()).toBeVisible();
+    await expect(latest.getByRole('heading', { name: title })).toHaveCount(0);
   });
 
-  test('hero CTA links to blog', async ({ page }) => {
-    const heroSection = page.locator('article > div').first();
-    const diveInButton = heroSection.getByRole('link', { name: /explore the writing/i });
+  test('uses the public role in browser and social previews', async ({ page }) => {
+    const title = 'Daniele Gazzelloni · Senior Product Engineer';
 
-    await expect(diveInButton).toBeVisible();
-    await expect(diveInButton).toHaveAttribute('href', '/blog');
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', title);
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    if (!description?.includes('Senior Product Engineer')) {
+      throw new Error('Expected a homepage description for search and social previews.');
+    }
+
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description);
+    await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', description);
+  });
+
+  test('opens the experience section with the keyboard and links to the blog', async ({ page }) => {
+    await expect(page.getByRole('link', { name: 'Read the blog' })).toHaveAttribute('href', '/blog');
+
+    const experience = page.getByRole('link', { name: 'Explore my experience' });
+    await experience.focus();
+    await page.keyboard.press('Enter');
+
+    await expect(page).toHaveURL(/\/about#journey$/);
+    await expect(page.locator('#journey').getByRole('heading', { level: 2, name: 'Experience' })).toBeInViewport();
   });
 
   test('topics area renders topic links with post counts', async ({ page }) => {

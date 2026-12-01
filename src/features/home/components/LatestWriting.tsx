@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { getPostList } from '@/features/blog/api/queries/posts';
 import WritingPreview from '@/features/blog/components/WritingPreview';
+import { featuredPost } from '@/features/home/data/featuredPost';
 import { getEditorialSummary } from '@/features/blog/utils/editorial-preview';
 
 export default async function LatestWriting() {
   let posts;
 
   try {
-    posts = await getPostList({ pageSize: 4 });
+    posts = await getPostList({ pageSize: 5 });
   } catch {
     return (
       <p className="rounded-xl border border-border-light p-6 dark:border-border-dark">
@@ -16,7 +17,9 @@ export default async function LatestWriting() {
     );
   }
 
-  const visiblePosts = posts.filter((post) => post.slug?.current);
+  const visiblePosts = posts
+    .filter((post) => post.slug?.current && post.slug.current !== featuredPost.slug)
+    .slice(0, 4);
 
   if (visiblePosts.length === 0) {
     return (

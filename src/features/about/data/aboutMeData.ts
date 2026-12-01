@@ -1,152 +1,49 @@
-export type ToolIconKey =
-  | 'html5'
-  | 'css3'
-  | 'javascript'
-  | 'typescript'
-  | 'react'
-  | 'vue'
-  | 'nextjs'
-  | 'nuxtjs'
-  | 'redux'
-  | 'zustand'
-  | 'jotai'
-  | 'pinia'
-  | 'jest'
-  | 'vitest'
-  | 'testing-library'
-  | 'cypress'
-  | 'playwright'
-  | 'sentry'
-  | 'datadog'
-  | 'figma'
-  | 'tailwindcss'
-  | 'sass'
-  | 'materialui'
-  | 'remix'
-  | 'vuetify'
-  | 'storybook'
-  | 'graphql'
-  | 'react-query'
-  | 'highcharts'
-  | 'aggrid'
-  | 'rest'
-  | 'swagger'
-  | 'vscode'
-  | 'nodejs'
-  | 'vite'
-  | 'webpack'
-  | 'docker'
-  | 'github'
-  | 'design-components'
-  | 'agile'
-  | 'netlify'
-  | 'vercel'
-  | 'aws'
-  | 'claude-code'
-  | 'codex'
-  | 'copilot'
-  | 'cursor';
-
-const skills: ReadonlyArray<{
-  label: string;
-  items: ReadonlyArray<{ icon: ToolIconKey; label: string }>;
-}> = [
+const skills = [
   {
-    label: 'Frameworks & Languages',
+    label: 'Product & UI',
     items: [
-      { icon: 'html5', label: 'HTML5' },
-      { icon: 'css3', label: 'CSS3' },
-      { icon: 'javascript', label: 'JavaScript' },
       { icon: 'typescript', label: 'TypeScript' },
-      { icon: 'react', label: 'React' },
       { icon: 'vue', label: 'Vue' },
+      { icon: 'nuxtjs', label: 'Nuxt' },
+      { icon: 'react', label: 'React' },
       { icon: 'nextjs', label: 'Next.js' },
-      { icon: 'nuxtjs', label: 'Nuxt.js' },
-    ],
-  },
-  {
-    label: 'State Management',
-    items: [
-      { icon: 'redux', label: 'Redux' },
-      { icon: 'zustand', label: 'Zustand' },
-      { icon: 'jotai', label: 'Jotai' },
-      { icon: 'pinia', label: 'Pinia' },
-      { icon: 'vue', label: 'Vuex' },
-    ],
-  },
-  {
-    label: 'Testing, Monitoring & Quality Assurance',
-    items: [
-      { icon: 'jest', label: 'Jest' },
-      { icon: 'vitest', label: 'Vitest' },
-      { icon: 'testing-library', label: 'Testing Library' },
-      { icon: 'cypress', label: 'Cypress' },
-      { icon: 'playwright', label: 'Playwright' },
-      { icon: 'sentry', label: 'Sentry' },
-      { icon: 'datadog', label: 'DataDog' },
-    ],
-  },
-  {
-    label: 'Design',
-    items: [
-      { icon: 'figma', label: 'Figma' },
       { icon: 'tailwindcss', label: 'Tailwind CSS' },
-      { icon: 'sass', label: 'SCSS, Sass' },
-      { icon: 'materialui', label: 'Material UI' },
-      { icon: 'remix', label: 'Remix' },
-      { icon: 'vuetify', label: 'Vuetify' },
-      { icon: 'storybook', label: 'Storybook' },
+      { icon: 'figma', label: 'Figma' },
     ],
   },
   {
-    label: 'Data Visualization',
+    label: 'Across the stack',
     items: [
-      { icon: 'graphql', label: 'GraphQL' },
-      { icon: 'react-query', label: 'React Query' },
-      { icon: 'highcharts', label: 'Highcharts' },
-      { icon: 'aggrid', label: 'AG Grid' },
-    ],
-  },
-  {
-    label: 'Tooling & Automation',
-    items: [
-      { icon: 'rest', label: 'REST API' },
-      { icon: 'swagger', label: 'Swagger, OpenAPI' },
-      { icon: 'vscode', label: 'VS Code' },
       { icon: 'nodejs', label: 'Node.js' },
-      { icon: 'vite', label: 'Vite' },
-      { icon: 'webpack', label: 'Webpack' },
+      { icon: 'graphql', label: 'GraphQL' },
+      { icon: 'swagger', label: 'REST, OpenAPI' },
       { icon: 'docker', label: 'Docker' },
-      { icon: 'github', label: 'GitHub Actions' },
-      { icon: 'design-components', label: 'Design systems' },
-      { icon: 'agile', label: 'Agile workflows' },
     ],
   },
   {
-    label: 'Cloud Deployment',
+    label: 'Quality',
     items: [
-      { icon: 'netlify', label: 'Netlify' },
-      { icon: 'vercel', label: 'Vercel' },
-      { icon: 'aws', label: 'AWS' },
+      { icon: 'vitest', label: 'Vitest' },
+      { icon: 'playwright', label: 'Playwright' },
+      { icon: 'testing-library', label: 'Testing Library' },
+      { icon: 'sentry', label: 'Sentry' },
     ],
   },
   {
-    label: 'AI-Assisted Development',
+    label: 'Coding agents',
     items: [
       { icon: 'claude-code', label: 'Claude Code' },
-      { icon: 'cursor', label: 'Cursor' },
       { icon: 'codex', label: 'Codex' },
-      { icon: 'copilot', label: 'GitHub Copilot' },
     ],
   },
-];
+] as const;
 
 const experience = [
   {
-    role: 'Senior AI Frontend Engineer',
+    role: 'Senior Product Engineer, AI-native',
     company: 'Cycloid',
     period: 'Jul 2026 - present',
-    summary: 'I returned to Cycloid to support the end-to-end evolution of its products, contributing across infrastructure, backend and frontend while providing continuous technical, UI/UX and product judgment. I balanced critical enterprise customer work on the legacy platform with the development of its AI-assisted, specification-driven next-generation platform using Vue 3, Nuxt 4, TypeScript and agentic tools like Cursor and Claude Code.',
+    summary: 'I rejoined Cycloid to help unblock the team on the current product and build its next-generation platform. On the current product, that means delivering features and fixes for enterprise customers across the frontend and the backend. On the new platform, built spec-first with coding agents, I own features end to end and help shape product and UI/UX decisions, from what goes into a release to how it feels to use. Along the way, I help the team keep quality high. We work with Vue 3, Nuxt 4 and TypeScript, using Claude Code and Codex every day.',
   },
   {
     role: 'Independent Software Engineer',
