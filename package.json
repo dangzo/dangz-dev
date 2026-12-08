@@ -49,7 +49,7 @@
   "dependencies": {
     "@apollo/client": "^4.3.5",
     "@apollo/client-integration-nextjs": "^0.14.3",
-    "@next/third-parties": "^16.4.3",
+    "@next/third-parties": "^16.5.0",
     "@sanity/code-input": "^7.3.14",
     "@sanity/image-url": "^2.0.2",
     "@sanity/table": "^3.1.20",
