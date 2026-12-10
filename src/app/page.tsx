@@ -25,7 +25,7 @@ export default function HomePage() {
             Hi, I’m Daniele.
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-secondary-light dark:text-secondary-dark md:text-lg">
-            I turn complex requirements into intuitive interfaces, with care for how each feature feels to use.
+            I help decide what a feature should do, how it should feel to use, and which details are worth getting right.
           </p>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-secondary-light dark:text-secondary-dark md:text-lg">
             Frontend is my specialty. I work with coding agents to deliver features across the stack, guiding implementation, testing behavior, and iterating on UI/UX until the experience feels right.

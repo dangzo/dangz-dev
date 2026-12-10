@@ -43,7 +43,7 @@ const experience = [
     role: 'Senior Product Engineer',
     company: 'Cycloid',
     period: 'Jul 2026 - present',
-    summary: 'I rejoined Cycloid to help the team on the current product and build its next-generation platform. On the current product, I deliver features and fixes for enterprise customers across frontend and backend, in a domain I know well. On the new platform, I steer coding agents from specs through implementation, own features end to end, and help shape product and UI/UX decisions. I review changes, manually test behavior, and keep refining the experience throughout development. We work with Vue 3, Nuxt 4, TypeScript and Node.js, using Claude Code and Codex every day.',
+    summary: 'I rejoined Cycloid to help the team on the current product and build its next-generation platform. On the current product, I deliver features and fixes for enterprise customers across frontend and backend, in a domain I know well. On the new platform, I steer coding agents from specs through implementation, own features end to end, and help shape product and UI/UX decisions. I review changes, manually test behavior, and keep refining the experience throughout development. We work on a Vue 3, Nuxt 4, TypeScript and Node.js stack, using Claude Code and Codex every day.',
   },
   {
     role: 'Independent Software Engineer',

@@ -4,22 +4,23 @@ const steps = [
   {
     title: 'Get the full picture',
     paragraphs: [
-      'Before implementation, I read the spec, talk it through in planning, and make sure I know who the feature is for and what they need from it.',
-      'When something doesn’t add up, I ask the people who can answer it, or open the question to the whole team, while it’s still easy to change course.',
+      'Before starting with implementation, I make sure to understand what we\'re building. I read the specs, talk with the relevant people, and plan the work with the team.',
+      'When something doesn\'t look right, I reach out to the relevant stakeholders, or open the question to the whole team, in an agile way.',
     ],
   },
   {
     title: 'Build and refine',
     paragraphs: [
-      'I steer coding agents through implementation across the stack, review their changes, and check the result against the spec.',
-      'I test behavior as I go, fill in what the spec didn’t cover, and keep iterating on the UI/UX, from the overall flow to the interaction details.',
+      'I guide coding agents through implementation across the stack, review their changes, and check the result against the specs.',
+      'I usually work with multiple coding sessions in parallel, allowing me to have an high productivity.',
+      'I test behavior and UI/UX during the whole development process, refining results along the way, make changes to the spec when necessary, and keep iterating.',
     ],
   },
   {
     title: 'Test and verify',
     paragraphs: [
-      'Throughout development, I combine automated checks with manual testing and code review to verify the feature and catch regressions.',
-      'If the tests pass but it still feels awkward to use, it isn’t done yet.',
+      'Throughout development, I combine automated checks with manual testing, UI/UX testing and code review to verify the feature and catch regressions.',
+      'If the tests pass but it still feels awkward to use, it isn\'t done yet.',
     ],
   },
 ] as const;
