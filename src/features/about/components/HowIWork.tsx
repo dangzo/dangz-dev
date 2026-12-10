@@ -12,7 +12,7 @@ const steps = [
     title: 'Build and refine',
     paragraphs: [
       'I guide coding agents through implementation across the stack, review their changes, and check the result against the specs.',
-      'I usually work with multiple coding sessions in parallel, allowing me to have an high productivity.',
+      'I usually work with multiple coding sessions in parallel, allowing me to have high productivity.',
       'I test behavior and UI/UX during the whole development process, refining results along the way, make changes to the spec when necessary, and keep iterating.',
     ],
   },
