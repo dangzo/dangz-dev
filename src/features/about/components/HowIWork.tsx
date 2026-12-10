@@ -4,21 +4,21 @@ const steps = [
   {
     title: 'Get the full picture',
     paragraphs: [
-      'Before I write any code, I read the spec, talk it through in planning, and make sure I know who the feature is for and what they need from it.',
+      'Before implementation, I read the spec, talk it through in planning, and make sure I know who the feature is for and what they need from it.',
       'When something doesn’t add up, I ask the people who can answer it, or open the question to the whole team, while it’s still easy to change course.',
     ],
   },
   {
     title: 'Build and refine',
     paragraphs: [
-      'I build it across the stack with coding agents and keep iterating until it works the way it should.',
-      'Along the way I usually tweak details, fill in what the spec didn’t cover, and polish the rough edges.',
+      'I steer coding agents through implementation across the stack, review their changes, and check the result against the spec.',
+      'I test behavior as I go, fill in what the spec didn’t cover, and keep iterating on the UI/UX, from the overall flow to the interaction details.',
     ],
   },
   {
     title: 'Test and verify',
     paragraphs: [
-      'Then I test it properly, review the code, and check that it does exactly what it was meant to do.',
+      'Throughout development, I combine automated checks with manual testing and code review to verify the feature and catch regressions.',
       'If the tests pass but it still feels awkward to use, it isn’t done yet.',
     ],
   },

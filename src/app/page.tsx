@@ -20,15 +20,15 @@ export default function HomePage() {
     <article className="mx-auto max-w-6xl pb-8">
       <div className="grid gap-8 pt-8 md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-20">
         <div className="max-w-3xl">
-          <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-accent-light dark:text-accent-dark">Senior Product Engineer</p>
+          <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-accent-light dark:text-accent-dark">Senior Frontend Engineer · AI-native</p>
           <h1 className="font-heading text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
             Hi, I’m Daniele.
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-secondary-light dark:text-secondary-dark md:text-lg">
-            I help decide what a feature should do, how it should feel to use, and which details are worth getting right.
+            I turn complex requirements into intuitive interfaces, with care for how each feature feels to use.
           </p>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-secondary-light dark:text-secondary-dark md:text-lg">
-            I’ve spent years as a frontend engineer, building interfaces with Vue, React and TypeScript. These days I work across the stack and use coding agents to take features from the first spec to production.
+            Frontend is my specialty. I work with coding agents to deliver features across the stack, guiding implementation, testing behavior, and iterating on UI/UX until the experience feels right.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Button to="/about#journey" size="large">Explore my experience <span aria-hidden="true">→</span></Button>
