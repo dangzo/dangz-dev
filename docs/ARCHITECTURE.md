@@ -1,6 +1,6 @@
 # Architecture
 
-dangz.dev is a product engineering portfolio and blog. The root package serves the Next.js App Router site; `studio/` manages Sanity content. Resolve `@/` from `src/`; read manifests for versions. Support mobile layouts, both themes, and accessible navigation.
+dangz.dev is a frontend engineering portfolio and blog. The root package serves the Next.js App Router site; `studio/` manages Sanity content. Resolve `@/` from `src/`; read manifests for versions. Support mobile layouts, both themes, and accessible navigation.
 
 ## Locate changes
 
