@@ -90,4 +90,5 @@ next-env.d.ts
 !.claude/skills/pr-create
 !.claude/skills/pr-review
 !.claude/skills/ui-review
+!.claude/skills/worktree-prune
 .cursor

@@ -11,7 +11,7 @@ test.describe('About Page', () => {
     }).first();
 
     await expect(introSection.getByRole('heading', { level: 1, name: /hi, i[’']m daniele/i })).toBeVisible();
-    await expect(introSection.getByText('Senior Product Engineer', { exact: true })).toBeVisible();
+    await expect(introSection.getByText('Senior Frontend Engineer · AI-native', { exact: true })).toBeVisible();
 
     const resumeBtn = introSection.getByRole('link', { name: /download my resume/i });
     await expect(resumeBtn).toBeVisible();
@@ -71,7 +71,7 @@ test.describe('About Page', () => {
     await expect(journeySection.getByRole('heading', { level: 3, name: /earlier roles/i })).toBeVisible();
 
     await expect(journeySection.getByText(/apr 2023 - aug 2025/i)).toBeVisible();
-    await expect(journeySection.getByRole('heading', { level: 3, name: /senior product engineer, ai-native.*cycloid/i })).toBeVisible();
+    await expect(journeySection.getByRole('heading', { level: 3, name: /senior product engineer.*cycloid/i })).toBeVisible();
     await expect(journeySection.getByText('Jul 2026 - present', { exact: true })).toBeVisible();
     await expect(journeySection.getByRole('heading', { level: 3, name: /dangz\.dev/i })).toBeVisible();
 

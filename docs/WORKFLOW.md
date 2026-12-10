@@ -14,6 +14,7 @@ Canonical skills live in `.agents/skills/`; `.claude/skills/` contains relative 
 | [pr-create](../.agents/skills/pr-create/SKILL.md) | Write concise PR titles/descriptions |
 | [pr-review](../.agents/skills/pr-review/SKILL.md) | Review defects, security, doc alignment, and issue completion |
 | [ui-review](../.agents/skills/ui-review/SKILL.md) | Verify affected browser flows |
+| [worktree-prune](../.agents/skills/worktree-prune/SKILL.md) | Safely remove obsolete worktrees and associated development resources |
 
 Shared `implementer`, `reviewer`, `test-engineer`, and `product-owner` roles live in `.agents/roles/`. `.claude/agents/` Markdown and `.codex/agents/` TOML are host adapters; both inherit the parent model. Reviewers return findings without editing or publishing; Codex additionally requests a read-only sandbox. Delegate under [AGENTS](../AGENTS.md#skills-and-delegation) when independent work justifies it.
 
