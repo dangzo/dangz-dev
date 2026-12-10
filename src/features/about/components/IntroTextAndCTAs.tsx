@@ -15,7 +15,7 @@ export default function IntroTextAndCTAs() {
         My deepest expertise is currently in <strong>frontend engineering</strong> and <strong>AI assisted development</strong>: complex interfaces, architecture, and a high sense of UI/UX and product vision that helps me bring features from concept to life, end-to-end.
       </Text>
       <Text size="large">
-        Coding agents are a central piece to how I deliver across the stack. I guide implementation from specs, review changes, manually test behavior throughout development, and keep refining the UI/UX through each iteration, alongside the team's product and engineering decisions.
+        Coding agents are a central piece to how I deliver across the stack. I guide implementation from specs, review changes, and manually test behavior throughout development. I keep refining the UI/UX through each iteration, alongside the team's product and engineering decisions.
       </Text>
       <IntroCTAs />
     </section>
