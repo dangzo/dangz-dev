@@ -1,11 +1,17 @@
 import { render, screen, within } from '@testing-library/react';
-import { featuredPost } from '@/features/home/data/featuredPost';
+import { getFeaturedPost } from '@/features/home/api/featuredPost';
 import LatestWriting from './LatestWriting';
 import { getPostList } from '@/features/blog/api/queries/posts';
 
 vi.mock('@/features/blog/api/queries/posts', () => ({ getPostList: vi.fn() }));
 
+vi.mock('@/features/home/api/featuredPost', () => ({ getFeaturedPost: vi.fn() }));
+
 describe('LatestWriting', () => {
+  beforeEach(() => {
+    vi.mocked(getFeaturedPost).mockResolvedValue(null);
+  });
+
   it('offers a blog link when the CMS request fails', async () => {
     vi.mocked(getPostList).mockRejectedValue(new Error('CMS unavailable'));
 
@@ -30,6 +36,16 @@ describe('LatestWriting', () => {
       reactions: [],
     }));
     const [firstPost] = otherPosts;
+    const featuredPost = {
+      _type: 'post',
+      id: 'editor-pick',
+      slug: 'editor-pick',
+      title: 'The current featured article',
+      summary: null,
+      cover: null,
+      coverAlt: null,
+    };
+    vi.mocked(getFeaturedPost).mockResolvedValue(featuredPost);
 
     vi.mocked(getPostList).mockResolvedValue([
       {

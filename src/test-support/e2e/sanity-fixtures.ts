@@ -236,6 +236,20 @@ interface GraphQLRequest {
   perspective?: 'published' | 'previewDrafts';
 }
 
+export function getE2EFeaturedPost() {
+  const post = posts[1];
+
+  return {
+    _type: post._type,
+    id: post._id,
+    title: post.title,
+    slug: post.slug.current,
+    summary: post.excerpt,
+    cover: post.image.asset.url,
+    coverAlt: post.imageAltText,
+  };
+}
+
 function getPostsPage(query: string, visiblePosts: readonly FixtureQueryPost[]) {
   const limit = Number(query.match(/limit:\s*(\d+)/)?.[1] ?? visiblePosts.length);
   const offset = Number(query.match(/offset:\s*(\d+)/)?.[1] ?? 0);

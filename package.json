@@ -53,7 +53,7 @@
     "@sanity/code-input": "^7.3.14",
     "@sanity/image-url": "^2.0.2",
     "@sanity/table": "^3.1.22",
-    "@sanity/vision": "6.21.0",
+    "@sanity/vision": "6.28.2",
     "clsx": "^2.1.1",
     "graphql": "^17.1.0",
     "next": "16.5.0",
@@ -64,7 +64,7 @@
     "react-loading-skeleton": "^3.5.0",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
-    "sanity": "6.21.0",
+    "sanity": "6.28.2",
     "sanity-plugin-graphiql": "^1.7.1",
     "shiki": "^4.6.1"
   },

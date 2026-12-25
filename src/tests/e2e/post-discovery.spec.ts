@@ -26,7 +26,7 @@ const sources = [
 ] as const;
 
 function discoveryLink(page: Page, source: Source, placement: Placement) {
-  // Home's featured card links to a real article outside the fixtures; home.spec covers its attributes.
+  // Home also has a featured CTA. This helper targets the latest-writing inventory.
   const scope = source === 'home' ? page.getByRole('region', { name: 'Latest writing' }) : page;
 
   return scope.locator(`a[data-post-opened-source="${source}"][data-post-opened-placement="${placement}"]`).first();

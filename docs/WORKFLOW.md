@@ -23,6 +23,7 @@ For definition changes, check frontmatter, YAML/TOML, links/symlinks, and `git d
 ## Run locally
 
 - Use Node/Yarn from root `package.json`; install both workspaces with `yarn install --frozen-lockfile` and keep the single lockfile.
+- Upgrade `sanity` and `@sanity/vision` together in the root and Studio manifests. With different Sanity versions, Yarn Classic can resolve Studio plugin peers against the root version and produce incompatible plugin types.
 - Run the site with `yarn dev`, Studio with `yarn workspace studio dev`. Configure root `.env` and `studio/.env`; read Studio variable names from config/CLI files. Keep `SANITY_API_READ_ONLY_TOKEN` (preview), `SANITY_API_WRITE_TOKEN` (reactions), and `SANITY_REVALIDATE_SECRET` (webhook) server-side.
 - `LOCAL_EDITORIAL_PREVIEW=true yarn dev` overrides known Home/listing summaries from `src/data/blogTopics.ts` in development only. Omit it to compare CMS excerpts. Remove the helper only after migrated CMS excerpts are verified; production and search continue using CMS copy.
 
@@ -71,6 +72,12 @@ Spec filenames above live under `src/tests/e2e/`. Timing/integration fixtures do
 - Topic rollout separates frontend compatibility, additive GraphQL schema, backed-up migration, webhook, Studio, and primary-mode cutover. Follow [BLOG_TOPICS](BLOG_TOPICS.md) and [STUDIO_TOPICS](STUDIO_TOPICS.md). `yarn migrate:topics --dry-run` uses read-only access; private artifacts stay under ignored `.tmp/`. Keep legacy fields/redirect destinations during rollback.
 - `predev`/`prebuild` generate `src/data/buildVersion.ts`; keep incidental changes out of unrelated diffs.
 - Preserve the Next.js-managed block in `AGENTS.md` verbatim; its generator checks exact content.
+
+## Publish the homepage featured article
+
+In Sanity Studio, open **Homepage → Featured article**, choose a published post, then click **Publish**. The featured card uses the article’s title, excerpt, cover, and image description. To hide it, clear the field and publish Homepage.
+
+When rolling this out, deploy the site and Studio, then add `homepageSettings` to the [signed Sanity revalidation webhook filter](STUDIO_TOPICS.md#separate-live-rollout). Publishing Homepage then refreshes the site on its next visit. The site also checks for changes on its hourly cache interval.
 
 ## Release from GitHub
 

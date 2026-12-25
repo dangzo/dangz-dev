@@ -6,6 +6,7 @@ import { codeInput } from '@sanity/code-input';
 import { graphiQLTool } from 'sanity-plugin-graphiql';
 import { table } from '@sanity/table';
 import { TopicPostsView } from './components/TopicPostsView';
+import { HOMEPAGE_SETTINGS_ID, HOMEPAGE_SETTINGS_TYPE } from '../src/data/homepageSettings';
 import { TOPICS } from '../src/data/blogTopics';
 
 export default defineConfig({
@@ -18,11 +19,16 @@ export default defineConfig({
   document: {
     newDocumentOptions: (items, { creationContext }) => items.filter((item) => (
       item.templateId !== 'tag'
+      && item.templateId !== HOMEPAGE_SETTINGS_TYPE
       && (item.templateId !== 'topic' || creationContext.type === 'structure')
     )),
     actions: (actions, { schemaType, documentId }) => {
       if (schemaType === 'tag') {
         return [];
+      }
+
+      if (schemaType === HOMEPAGE_SETTINGS_TYPE) {
+        return actions.filter((action) => action.action !== 'duplicate');
       }
 
       if (schemaType === 'topic') {
@@ -40,8 +46,12 @@ export default defineConfig({
       structure: (S) => S.list().title('Content').items([
         S.documentTypeListItem('post').title('Posts'),
         S.documentTypeListItem('topic').title('Topics'),
+        S.listItem()
+          .title('Homepage')
+          .id(HOMEPAGE_SETTINGS_ID)
+          .child(S.document().schemaType(HOMEPAGE_SETTINGS_TYPE).documentId(HOMEPAGE_SETTINGS_ID).title('Homepage')),
         S.divider(),
-        ...S.documentTypeListItems().filter((item) => !['post', 'topic', 'tag'].includes(item.getId() || '')),
+        ...S.documentTypeListItems().filter((item) => !['post', 'topic', 'tag', HOMEPAGE_SETTINGS_TYPE].includes(item.getId() || '')),
       ]),
       defaultDocumentNode: (S, { schemaType }) => {
         if (schemaType === 'topic') {
