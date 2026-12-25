@@ -1,10 +1,18 @@
 import { NextResponse } from 'next/server';
-import { getE2EGraphQLResponse } from '@/test-support/e2e/sanity-fixtures';
+import { getE2EFeaturedPost, getE2EGraphQLResponse } from '@/test-support/e2e/sanity-fixtures';
 
 interface GraphQLRequestBody {
   operationName?: unknown;
   query?: unknown;
   variables?: unknown;
+}
+
+export function GET() {
+  if (process.env.E2E_FIXTURES !== 'true') {
+    return new NextResponse(null, { status: 404 });
+  }
+
+  return NextResponse.json(getE2EFeaturedPost());
 }
 
 export async function POST(request: Request) {

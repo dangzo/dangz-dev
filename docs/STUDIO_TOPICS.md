@@ -54,7 +54,7 @@ The following commands write remote content and are **not** part of the code/dry
    ```
 
    Application checks the backup checksum, recomputes the plan with the current code, verifies the target dataset and unchanged post/topic/tag inventory, and sends one atomic transaction. Revision-guarded patches reject concurrent changes. Topic creates reject existing IDs. There are no publish/unpublish/delete operations. `pending.json` records the transaction before submission; `applied.json` records the actual returned revisions before read-back verification. Reusing an applied report performs no writes. If interrupted after commit, re-running the apply command recovers a missing receipt only when every resulting document exactly matches the reviewed outcome. Preserve all artifacts on errors; if the transaction did not commit, inspect its ID and generate a new dry run rather than deleting recovery records blindly.
-5. Configure the signed revalidation webhook for post, topic, and legacy tag create/update/delete events. Keep draft/version triggers disabled. Its compatible GROQ filter is `_type in ["post", "topic", "tag"]`; use this projection to include prior article slugs on changes and deletions:
+5. Configure the signed revalidation webhook for post, topic, legacy tag, and Homepage settings create/update/delete events. Keep draft/version triggers disabled. Its compatible GROQ filter is `_type in ["post", "topic", "tag", "homepageSettings"]`; use this projection to include prior article slugs on changes and deletions:
 
    ```groq
    {

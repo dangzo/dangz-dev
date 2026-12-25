@@ -35,7 +35,7 @@ export default function HomePage() {
             <Link href="/blog" className="py-3 font-medium underline decoration-primary-500/40 underline-offset-8 hover:text-accent-light dark:hover:text-accent-dark">Read the blog <span aria-hidden="true">→</span></Link>
           </div>
         </div>
-        <FeaturedWriting />
+        <Suspense fallback={null}><FeaturedWriting /></Suspense>
       </div>
 
       <section aria-labelledby="writing-heading" className="py-10 md:py-14">

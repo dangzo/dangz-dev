@@ -72,6 +72,12 @@ Spec filenames above live under `src/tests/e2e/`. Timing/integration fixtures do
 - `predev`/`prebuild` generate `src/data/buildVersion.ts`; keep incidental changes out of unrelated diffs.
 - Preserve the Next.js-managed block in `AGENTS.md` verbatim; its generator checks exact content.
 
+## Publish the homepage featured article
+
+In Sanity Studio, open **Homepage → Featured article**, choose a published post, then click **Publish**. The featured card uses the article’s title, excerpt, cover, and image description. To hide it, clear the field and publish Homepage.
+
+When rolling this out, deploy the site and Studio, then add `homepageSettings` to the [signed Sanity revalidation webhook filter](STUDIO_TOPICS.md#separate-live-rollout). Publishing Homepage then refreshes the site on its next visit. The site also checks for changes on its hourly cache interval.
+
 ## Release from GitHub
 
 Use **Actions → Create release PR → Run workflow** on `dev`, review the `dev → main` PR, and merge after required checks pass. [RELEASES](RELEASES.md) covers authentication and rollout; the workflow never merges automatically. [README](../README.md#pr-labels) owns CI/merge-label behavior.

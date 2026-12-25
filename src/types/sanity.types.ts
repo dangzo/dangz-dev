@@ -69,6 +69,15 @@ export type Reaction = {
   sortOrder?: number
 }
 
+export type HomepageSettings = {
+  _id: string
+  _type: 'homepageSettings'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  featuredPost?: PostReference
+}
+
 export type SanityImageAssetReference = {
   _ref: string
   _type: 'reference'
@@ -369,6 +378,7 @@ export type AllSanitySchemaTypes =
   | Tag
   | Slug
   | Reaction
+  | HomepageSettings
   | SanityImageAssetReference
   | LegacyPostBody
   | CodeVariant
