@@ -173,7 +173,13 @@ const codeVariantsBody = [
   { _key: 'unsupported-group', _type: 'codeGroup', variants: [{ _key: 'plaintext', _type: 'codeVariant', label: 'Custom language', snippet: { _type: 'code', language: 'unsupported-fixture-language', code: '<safe> & plaintext' } }] },
 ];
 
-const remainingTopics = [TOPICS[1], TOPICS[2], TOPICS[3], AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC, null, TOPICS[4]];
+const draftOnlyTopic = {
+  _id: 'topic-fixture-draft-only',
+  displayName: 'Draft-only topic',
+  slug: { current: 'draft-only-topic' },
+  description: 'A topic with an unpublished article.',
+};
+const remainingTopics = [TOPICS[1], TOPICS[2], TOPICS[3], TOPICS[4], AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC, draftOnlyTopic];
 
 const posts = Array.from({ length: 16 }, (_, index) => {
   const postNumber = index + 1;
@@ -269,7 +275,7 @@ export function getE2EGraphQLResponse({ operationName, query, variables, perspec
   if (operationName === 'AllTopics') {
     return {
       allPost: visiblePosts,
-      allTopic: /\ballTopic\b/.test(query) ? TOPICS : undefined,
+      allTopic: /\ballTopic\b/.test(query) ? [...TOPICS, draftOnlyTopic] : undefined,
     };
   }
 

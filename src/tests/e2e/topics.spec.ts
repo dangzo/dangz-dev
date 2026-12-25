@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const preview = process.env.E2E_PREVIEW_DRAFTS === 'true';
 const aiTopicPath = '/blog/topics/ai-native-software-engineering';
+const draftTopicPath = '/blog/topics/draft-only-topic';
 
 test('mobile topics stay collapsed on direct entry and after navigation, with results in the first viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -39,7 +40,7 @@ test('topic navigation counts published and preview content consistently', async
   await expect(sidebar.getByRole('link', { name: /^architecture \(10\)$/i })).toBeVisible();
   await expect(sidebar.getByRole('link', { name: /^all posts \(/i })).toHaveText(`All posts (${preview ? 16 : 15})`);
   await expect(sidebar.getByRole('link', { name: 'AI-Native Software Engineering (1)' })).toHaveAttribute('href', aiTopicPath);
-  await expect(sidebar.locator('a[href="/blog/topics/interviews"]')).toHaveCount(preview ? 1 : 0);
+  await expect(sidebar.locator(`a[href="${draftTopicPath}"]`)).toHaveCount(preview ? 1 : 0);
   await expect(page.locator('section article a[href^="/blog/topics/"]')).toHaveCount(8);
   await expect(page.locator('a[href^="/blog/tags/"]')).toHaveCount(0);
 
@@ -76,9 +77,9 @@ test('the previous AI topic URLs lead directly to the new archive and its articl
   await page.goto(aiTopicPath);
   await expect(page.getByRole('heading', { level: 1, name: 'AI-Native Software Engineering' })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${aiTopicPath}$`));
-  await page.getByRole('link', { name: 'Fixture post 14', exact: true }).click();
-  await expect(page).toHaveURL(/\/blog\/fixture-post-14$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Fixture post 14' })).toBeVisible();
+  await page.getByRole('link', { name: 'Fixture post 15', exact: true }).click();
+  await expect(page).toHaveURL(/\/blog\/fixture-post-15$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Fixture post 15' })).toBeVisible();
 });
 
 test('client navigation restores topic heading and sidebar after an article visit', async ({ page }) => {
@@ -147,10 +148,10 @@ test('invalid topics and pages return 404, with draft-only topic visibility cont
     expect((await request.get(path)).status(), path).toBe(404);
   }
 
-  expect((await request.get('/blog/topics/interviews')).status()).toBe(preview ? 200 : 404);
+  expect((await request.get(draftTopicPath)).status()).toBe(preview ? 200 : 404);
 
   if (preview) {
-    const draftTopic = await request.get('/blog/topics/interviews');
+    const draftTopic = await request.get(draftTopicPath);
     expect(await draftTopic.text()).toMatch(/name="robots" content="noindex[^"]*follow"/);
   }
 });
@@ -168,7 +169,7 @@ test('search covers keyword matches beyond the first list page without exposing 
 
   const aiTopicResponse = await request.get('/api/search', { params: { q: 'AI-native software engineering' } });
   expect((await aiTopicResponse.json()).results).toMatchObject([
-    { slug: 'fixture-post-14', primaryTopic: { displayName: 'AI-Native Software Engineering' } },
+    { slug: 'fixture-post-15', primaryTopic: { displayName: 'AI-Native Software Engineering' } },
   ]);
 });
 
@@ -181,7 +182,7 @@ test('sitemap includes published topic roots and excludes drafts, pagination, an
   expect(xml).toContain('/blog/fixture-post-15</loc>');
   expect(xml).toContain(`${aiTopicPath}</loc>`);
   expect(xml).not.toContain('ai-assisted-development');
-  expect(xml).not.toContain('/blog/topics/interviews');
+  expect(xml).not.toContain(draftTopicPath);
   expect(xml).not.toContain('unpublished-ai-workflow');
   expect(xml).not.toContain('/page/');
   expect(xml).not.toContain('/blog/tags/');

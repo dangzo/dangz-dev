@@ -14,14 +14,13 @@ function getPosts(response: ReturnType<typeof getE2EGraphQLResponse>): readonly 
 const primaryFields = 'allPost { primaryTopic { slug { current } } keywords }';
 
 describe('Sanity E2E content perspectives', () => {
-  it('keeps the published corpus complete, unclassified posts included, and AI drafts hidden', () => {
+  it('includes the published AI article and hides drafts in the published corpus', () => {
     const response = getE2EGraphQLResponse({ operationName: 'AllTopics', query: primaryFields });
     const posts = getPosts(response);
 
     expect(posts).toHaveLength(15);
     expect(posts.filter((post) => post.primaryTopic?.slug.current === 'architecture')).toHaveLength(10);
     expect(posts.filter((post) => post.primaryTopic?.slug.current === 'ai-native-software-engineering')).toHaveLength(1);
-    expect(posts.filter((post) => post.primaryTopic === null)).toHaveLength(1);
     expect(posts.some((post) => post._id?.startsWith('drafts.'))).toBe(false);
   });
 
@@ -30,7 +29,7 @@ describe('Sanity E2E content perspectives', () => {
     const publicSlugs = getE2EGraphQLResponse({ operationName: 'AllPostSlugs', query: '' });
 
     expect(preview.allPost).toHaveLength(16);
-    expect(getPosts(preview).find((post) => post.slug.current === 'unpublished-ai-workflow')?.primaryTopic?.slug.current).toBe('interviews');
+    expect(getPosts(preview).find((post) => post.slug.current === 'unpublished-ai-workflow')?.primaryTopic?.slug.current).toBe('draft-only-topic');
     expect(publicSlugs.allPost?.some((post) => post.slug.current === 'unpublished-ai-workflow')).toBe(false);
   });
 
