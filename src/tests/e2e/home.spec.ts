@@ -5,23 +5,28 @@ test.describe('Home Page', () => {
     await page.goto('/');
   });
 
-  test('introduces Daniele and gives the featured AI article its own section', async ({ page }) => {
+  test('introduces Daniele and gives the Studio-selected article its own section', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1, name: /^Hi, I[’']m Daniele\.$/ })).toBeVisible();
     await expect(page.getByText('Senior Frontend Engineer · AI-native', { exact: true })).toBeVisible();
     await expect(page.getByText(/work with coding agents to deliver features across the stack/i)).toBeVisible();
 
-    const title = 'Software Engineering in the Era of AI';
+    const title = 'Fixture post 2';
     const featured = page.getByRole('region', { name: title });
     const latest = page.getByRole('region', { name: 'Latest writing' });
     const readArticle = featured.getByRole('link', { name: `Read article: ${title}` });
 
     await expect(featured.getByRole('heading', { level: 2, name: title })).toBeVisible();
-    await expect(featured.getByRole('img', { name: /deciding which AI tool to use/i })).toBeVisible();
-    await expect(readArticle).toHaveAttribute('href', '/blog/software-engineering-in-the-era-of-ai');
+    await expect(featured.getByRole('img', { name: 'Abstract blue and purple shapes' })).toBeVisible();
+    await expect(featured.getByText('A deterministic fixture excerpt that establishes the expected card layout')).toBeVisible();
+    await expect(readArticle).toHaveAttribute('href', '/blog/fixture-post-2');
+    await expect(readArticle).toHaveAttribute('data-post-opened-post-id', 'post-2');
     await expect(readArticle).toHaveAttribute('data-post-opened-source', 'home');
     await expect(readArticle).toHaveAttribute('data-post-opened-placement', 'cta');
     await expect(latest.getByRole('article').first()).toBeVisible();
     await expect(latest.getByRole('heading', { name: title })).toHaveCount(0);
+
+    await readArticle.click();
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   });
 
   test('uses the public role in browser and social previews', async ({ page }) => {

@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { getPostList } from '@/features/blog/api/queries/posts';
 import WritingPreview from '@/features/blog/components/WritingPreview';
-import { featuredPost } from '@/features/home/data/featuredPost';
+import { getFeaturedPost } from '@/features/home/api/featuredPost';
 import { getEditorialSummary } from '@/features/blog/utils/editorial-preview';
 
 export default async function LatestWriting() {
   let posts;
+  const featuredPost = getFeaturedPost();
 
   try {
     posts = await getPostList({ pageSize: 5 });
@@ -17,8 +18,9 @@ export default async function LatestWriting() {
     );
   }
 
+  const featuredSlug = (await featuredPost)?.slug;
   const visiblePosts = posts
-    .filter((post) => post.slug?.current && post.slug.current !== featuredPost.slug)
+    .filter((post) => post.slug?.current && post.slug.current !== featuredSlug)
     .slice(0, 4);
 
   if (visiblePosts.length === 0) {

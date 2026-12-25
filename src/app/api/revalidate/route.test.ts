@@ -37,6 +37,17 @@ describe('content webhook', () => {
     expect(revalidateTag).toHaveBeenCalledWith('blog-search-corpus', { expire: 0 });
   });
 
+  it('refreshes Home after the Homepage settings are published', async () => {
+    signedPayload({ _type: 'homepageSettings', operation: 'update' });
+
+    const response = await POST(request());
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ revalidated: ['/'] });
+    expect(revalidatePath).toHaveBeenCalledExactlyOnceWith('/');
+    expect(revalidateTag).toHaveBeenCalledExactlyOnceWith('sanity-content', { expire: 0 });
+  });
+
   it('also invalidates both article slugs after a rename', async () => {
     signedPayload({ _type: 'post', slug: { current: 'new' }, previous: { slug: { current: 'old' } } });
 
