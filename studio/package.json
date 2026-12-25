@@ -22,11 +22,11 @@
     "@sanity/code-input": "^7.3.14",
     "@sanity/table": "^3.1.22",
     "@sanity/ui": "^4.2.1",
-    "@sanity/vision": "6.21.0",
+    "@sanity/vision": "6.28.2",
     "graphql": "^17.1.0",
     "react": "^19.3",
     "react-dom": "^19.3.1",
-    "sanity": "6.21.0",
+    "sanity": "6.28.2",
     "sanity-plugin-graphiql": "^1.7.1",
     "styled-components": "^6.4.4"
   },
