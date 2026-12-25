@@ -20,16 +20,17 @@ describe('Sanity E2E content perspectives', () => {
 
     expect(posts).toHaveLength(15);
     expect(posts.filter((post) => post.primaryTopic?.slug.current === 'architecture')).toHaveLength(10);
+    expect(posts.filter((post) => post.primaryTopic?.slug.current === 'ai-native-software-engineering')).toHaveLength(1);
     expect(posts.filter((post) => post.primaryTopic === null)).toHaveLength(1);
     expect(posts.some((post) => post._id?.startsWith('drafts.'))).toBe(false);
   });
 
-  it('exposes the AI topic only in preview and keeps published slug reads clean', () => {
+  it('exposes draft-only topic assignments in preview and keeps published slug reads clean', () => {
     const preview = getE2EGraphQLResponse({ operationName: 'AllTopics', query: primaryFields, perspective: 'previewDrafts' });
     const publicSlugs = getE2EGraphQLResponse({ operationName: 'AllPostSlugs', query: '' });
 
     expect(preview.allPost).toHaveLength(16);
-    expect(getPosts(preview).some((post) => post.primaryTopic?.slug.current === 'ai-assisted-development')).toBe(true);
+    expect(getPosts(preview).find((post) => post.slug.current === 'unpublished-ai-workflow')?.primaryTopic?.slug.current).toBe('interviews');
     expect(publicSlugs.allPost?.some((post) => post.slug.current === 'unpublished-ai-workflow')).toBe(false);
   });
 

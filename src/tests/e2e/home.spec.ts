@@ -36,6 +36,7 @@ test.describe('Home Page', () => {
       throw new Error('Expected a homepage description for search and social previews.');
     }
 
+    expect(description).toContain('AI-native software engineering');
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description);
     await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', description);
   });

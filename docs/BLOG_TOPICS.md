@@ -4,9 +4,9 @@ The blog uses one primary topic to help readers browse by the main benefit of an
 
 ## Taxonomy and editorial guidance
 
-The curated taxonomy and editorial guidance live in `TOPICS` in [`src/data/blogTopics.ts`](../src/data/blogTopics.ts): Architecture, Performance, Accessibility, Full-Stack Engineering, Interviews, and AI-Assisted Development. Public visibility depends on published content; local preview can also show topics with visible drafts. Read CMS content for current article counts rather than treating the original migration inventory as current.
+The curated taxonomy and editorial guidance live in `TOPICS` in [`src/data/blogTopics.ts`](../src/data/blogTopics.ts). Public visibility depends on published content; local preview can also show topics with visible drafts. Read CMS content for current article counts rather than treating the original migration inventory as current.
 
-Add a topic only when concrete writing establishes a distinct reader need. UI Engineering, Testing & Quality, and Developer Experience remain future candidates; they are not empty CMS categories or public navigation entries. Using AI while building an application does not by itself make AI-Assisted Development the primary topic.
+Add a topic only when concrete writing establishes a distinct reader need. UI Engineering, Testing & Quality, and Developer Experience remain future candidates; they are not empty CMS categories or public navigation entries. For AI-Native Software Engineering, use the workflow itself as the primary topic when it is the main reader benefit.
 
 ## Assignment inventory
 
@@ -21,6 +21,8 @@ The frontend has two query modes. Without `SANITY_TOPIC_MODEL=primary`, it reads
 Both modes use the current read perspective: local development with `SANITY_API_READ_ONLY_TOKEN` can preview drafts, while production and explicit published reads use the published perspective. Visible topic counts come from the posts in that perspective. Public navigation, archives, sitemap entries, and public topic indexing require at least one published post; a draft-only topic can appear in local preview when it has a visible draft post. Keyword matches can include a post's title, excerpt, primary topic name, and search keywords. Search responses use `primaryTopic` as the authoritative classification, do not expose keywords, and include an empty legacy `tags` array for compatibility with already-open clients; they do not expose technology tags as topic labels.
 
 Topic archives use `/blog/topics/[slug]` and `/blog/topics/[slug]/page/[page]`. Page 1 canonicalizes to the root. Unknown topics, topics with no visible posts, malformed pages, and pages beyond the last page return 404. Topic roots are self-canonical; paginated archives are self-canonical with `noindex, follow`. The sitemap lists published topic roots only. Legacy `/blog/tags/[slug]` URLs permanently redirect in one hop, using published counts to decide valid page destinations.
+
+The [AI-Native Software Engineering redirects](../next.config.ts) send the former `ai-assisted-development` topic root and its page 1 directly to the new archive. Article URLs and their topic references stay stable. The [topic normalizer](../src/features/blog/utils/topics.ts) maps the previous Sanity slug to the new archive by document ID during deployment and while older content is cached. Deploy the frontend with the redirect before applying the Sanity slug change, and keep the new canonical destination available during rollback.
 
 ### Legacy tag URL map
 

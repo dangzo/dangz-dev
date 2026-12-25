@@ -1,4 +1,5 @@
 import { TOPICS } from '@/features/blog/data/topics';
+import { AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC } from '@/data/blogTopics';
 
 const image = {
   asset: {
@@ -172,11 +173,12 @@ const codeVariantsBody = [
   { _key: 'unsupported-group', _type: 'codeGroup', variants: [{ _key: 'plaintext', _type: 'codeVariant', label: 'Custom language', snippet: { _type: 'code', language: 'unsupported-fixture-language', code: '<safe> & plaintext' } }] },
 ];
 
+const remainingTopics = [TOPICS[1], TOPICS[2], TOPICS[3], AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC, null, TOPICS[4]];
+
 const posts = Array.from({ length: 16 }, (_, index) => {
   const postNumber = index + 1;
   const postTags = index % 2 === 0 ? [tags[0], tags[1]] : [tags[2]];
-  const topicIndex = index < 10 ? 0 : index === 15 ? 5 : index - 9;
-  const primaryTopic = index === 14 ? null : TOPICS[topicIndex];
+  const primaryTopic = index < 10 ? TOPICS[0] : remainingTopics[index - 10];
 
   return {
     _id: index === 15 ? 'drafts.post-16' : `post-${postNumber}`,

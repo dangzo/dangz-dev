@@ -1,6 +1,18 @@
 import {
-  EDITORIAL_SUMMARIES, getSearchKeywords, LEGACY_TAG_REDIRECTS, POST_TOPIC_ASSIGNMENTS, TOPICS,
+  AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC, EDITORIAL_SUMMARIES, getSearchKeywords, LEGACY_AI_TOPIC_SLUG,
+  LEGACY_TAG_REDIRECTS, POST_TOPIC_ASSIGNMENTS, TOPICS,
 } from '../../src/data/blogTopics.ts';
+
+// Reproduce the original seed in saved migration reports after the public topic rename.
+const migrationTopicSeeds = TOPICS.map((topic) => topic._id === AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC._id
+  ? {
+    _id: topic._id,
+    displayName: 'AI-Assisted Development',
+    slug: { current: LEGACY_AI_TOPIC_SLUG },
+    description: 'Use coding agents, specifications, orchestration, and verification in software development.',
+    editorialGuidance: 'Use when working with AI is the main reader benefit. Using AI to build an application does not automatically make this its primary topic.',
+  }
+  : topic);
 
 export type ContentDocument = Readonly<{
   _id: string;
@@ -138,7 +150,7 @@ export function buildMigrationPlan(
     }
   }
 
-  for (const topic of TOPICS) {
+  for (const topic of migrationTopicSeeds) {
     const existing = byId.get(topic._id);
     const draft = byId.get(`drafts.${topic._id}`);
 
