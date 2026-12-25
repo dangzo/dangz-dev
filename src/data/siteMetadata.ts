@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 const siteName = 'dangz.dev';
 const author = 'Daniele Gazzelloni';
 const title = `${author} · Senior Frontend Engineer · AI-native`;
-const description = 'Daniele Gazzelloni is a Senior Frontend Engineer working with coding agents to deliver across the stack, with a focus on intuitive interfaces, UI/UX iteration and engineering quality.';
+const description = 'Daniele Gazzelloni is a Senior Frontend Engineer practicing AI-native software engineering across the stack, with a focus on intuitive interfaces, UI/UX iteration, and engineering quality.';
 const siteUrl = 'https://dangz.dev';
 
 const baseMetadata: Metadata = {
@@ -20,7 +20,7 @@ const baseMetadata: Metadata = {
   description,
   keywords: [
     'senior frontend engineer',
-    'AI-native development',
+    'AI-native software engineering',
     'full-stack development',
     'coding agents',
     'spec-driven development',

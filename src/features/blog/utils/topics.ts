@@ -1,5 +1,6 @@
 export { getSearchKeywords } from '@/data/blogTopics';
 
+import { AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC, LEGACY_AI_TOPIC_SLUG } from '@/data/blogTopics';
 import { LEGACY_TAG_REDIRECTS, POST_TOPIC_ASSIGNMENTS, TOPICS } from '@/features/blog/data/topics';
 import type { TopicSource, TopicSummary } from '@/features/blog/types/Topic.types';
 
@@ -25,6 +26,10 @@ export function normalizeTopic(topic: TopicSource | null | undefined): TopicSumm
 
   if (!topic || !displayName?.trim() || !slug?.trim()) {
     return null;
+  }
+
+  if (slug === LEGACY_AI_TOPIC_SLUG && getPublishedId(topic._id) === AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC._id) {
+    return { ...AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC, _id: topic._id };
   }
 
   return {

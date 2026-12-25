@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC } from '@/data/blogTopics';
 import { generateMetadata } from './page';
 import { getTopicsWithCount } from '@/features/blog/api/queries/topics';
 import { getTopicArchive } from '../_archive';
@@ -8,15 +9,13 @@ vi.mock('../_archive', () => ({ getTopicArchive: vi.fn(), getTopicArchivePosts: 
 vi.mock('@/features/blog/components', () => ({ PostList: vi.fn() }));
 
 const topic = {
-  _id: 'topic-ai',
-  slug: { current: 'ai-assisted-development' },
-  displayName: 'AI-Assisted Development',
-  description: 'Working with coding agents in frontend engineering.',
+  ...AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC,
   postCount: 1,
 };
+const basePath = `/blog/topics/${topic.slug.current}`;
 
 beforeEach(() => {
-  vi.mocked(getTopicArchive).mockResolvedValue({ topic, page: 1, totalPages: 1, basePath: '/blog/topics/ai-assisted-development' });
+  vi.mocked(getTopicArchive).mockResolvedValue({ topic, page: 1, totalPages: 1, basePath });
 });
 
 describe('topic metadata', () => {
@@ -26,7 +25,7 @@ describe('topic metadata', () => {
 
     expect(metadata.title).toBe(topic.displayName);
     expect(metadata.description).toBe(topic.description);
-    expect(metadata.alternates?.canonical).toBe('/blog/topics/ai-assisted-development');
+    expect(metadata.alternates?.canonical).toBe(basePath);
     expect(metadata.robots).toMatchObject({ index: true, follow: true });
     expect(getTopicsWithCount).toHaveBeenCalledWith({ publishedOnly: true });
   });
