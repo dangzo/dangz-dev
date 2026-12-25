@@ -5,7 +5,7 @@ import { TOPICS } from '@/features/blog/data/topics';
 
 vi.mock('next/link', () => import('@/tests/unit/mocks/nextLink'));
 
-const topics = TOPICS.map(topic => ({ ...topic, postCount: topic.slug.current === 'ai-assisted-development' ? 0 : 1 }));
+const topics = TOPICS.map(topic => ({ ...topic, postCount: topic.slug.current === 'ai-native-software-engineering' ? 0 : 1 }));
 
 describe('TopicNavigation', () => {
   it('starts collapsed on topic archives, exposes the current selection and reset, and hides empty topics', () => {
@@ -16,7 +16,7 @@ describe('TopicNavigation', () => {
     const list = within(screen.getByRole('list'));
     expect(list.getByRole('link', { name: 'Architecture (1)' })).toHaveAttribute('aria-current', 'page');
     expect(list.getByRole('link', { name: 'Architecture (1)' })).toHaveAttribute('href', '/blog/topics/architecture');
-    expect(screen.queryByText(/AI-Assisted Development/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/AI-Native Software Engineering/)).not.toBeInTheDocument();
   });
 
   it('closes on Escape and restores focus to the toggle', async () => {

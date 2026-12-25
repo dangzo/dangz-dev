@@ -12,6 +12,7 @@ test.describe('About Page', () => {
 
     await expect(introSection.getByRole('heading', { level: 1, name: /hi, i[’']m daniele/i })).toBeVisible();
     await expect(introSection.getByText('Senior Frontend Engineer · AI-native', { exact: true })).toBeVisible();
+    await expect(introSection.getByText('AI-native software engineering', { exact: true })).toBeVisible();
 
     const resumeBtn = introSection.getByRole('link', { name: /download my resume/i });
     await expect(resumeBtn).toBeVisible();

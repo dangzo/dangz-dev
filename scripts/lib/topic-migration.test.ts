@@ -18,6 +18,9 @@ describe('primary-topic migration planner', () => {
     expect(plan.inventory).toMatchObject({ publishedPosts: 8, draftPosts: 1, legacyUrls: 20 });
     expect(plan.operations.filter((operation) => operation.kind === 'create')).toHaveLength(6);
     expect(plan.operations.filter((operation) => operation.kind === 'patch')).toHaveLength(9);
+    expect(plan.operations.find((operation) => operation.id === 'topic-ai-assisted-development')).toMatchObject({
+      kind: 'create', after: { displayName: 'AI-Assisted Development', slug: { current: 'ai-assisted-development' } },
+    });
     expect(plan.posts.find((post) => post.id === `drafts.${aiId}`)).toMatchObject({
       state: 'draft', topicId: 'topic-ai-assisted-development', changedFields: ['primaryTopic', 'keywords'],
     });

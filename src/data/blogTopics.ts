@@ -6,13 +6,23 @@ export type TopicDefinition = Readonly<{
   editorialGuidance: string;
 }>;
 
+export const LEGACY_AI_TOPIC_SLUG = 'ai-assisted-development';
+
+export const AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC = {
+  _id: 'topic-ai-assisted-development',
+  displayName: 'AI-Native Software Engineering',
+  slug: { current: 'ai-native-software-engineering' },
+  description: 'Build software with coding agents across specification, implementation, review, and verification.',
+  editorialGuidance: 'Use when the main reader benefit is designing or running an AI-native engineering workflow, including how to guide agents and verify their work.',
+} as const satisfies TopicDefinition;
+
 export type TopicSlug =
   | 'architecture'
   | 'performance'
   | 'accessibility'
   | 'full-stack-engineering'
   | 'interviews'
-  | 'ai-assisted-development';
+  | typeof AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC.slug.current;
 
 export const TOPICS: readonly TopicDefinition[] = [
   {
@@ -50,13 +60,7 @@ export const TOPICS: readonly TopicDefinition[] = [
     description: 'Prepare for frontend engineering interviews with practical questions and tradeoffs.',
     editorialGuidance: 'Use for practical engineering interview preparation, including senior frontend and full-stack discussions.',
   },
-  {
-    _id: 'topic-ai-assisted-development',
-    displayName: 'AI-Assisted Development',
-    slug: { current: 'ai-assisted-development' },
-    description: 'Use coding agents, specifications, orchestration, and verification in software development.',
-    editorialGuidance: 'Use when working with AI is the main reader benefit. Using AI to build an application does not automatically make this its primary topic.',
-  },
+  AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC,
 ];
 
 // Approved article assignments keep the additive schema rollout independent of publication state.
@@ -70,7 +74,7 @@ export const POST_TOPIC_ASSIGNMENTS: Readonly<Record<string, TopicSlug>> = {
   'a3db5c8d-71ec-4480-b59f-2771fa7aa0a7': 'architecture',
   'ccc19dd2-2579-4cc7-8cd0-a14c4ececdc4': 'performance',
   'd56cb50b-6c83-43ac-a14c-e761db74b2b8': 'interviews',
-  'cecb1ab3-1182-4de2-9955-703b1d0a87cd': 'ai-assisted-development',
+  'cecb1ab3-1182-4de2-9955-703b1d0a87cd': AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC.slug.current,
 };
 
 // These historical URLs must survive removal or renaming of CMS tag documents.

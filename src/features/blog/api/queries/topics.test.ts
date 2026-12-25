@@ -1,4 +1,5 @@
 import { getClient } from '@/api/apollo-client';
+import { AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC, LEGACY_AI_TOPIC_SLUG } from '@/data/blogTopics';
 import { getTopicsWithCount, TOPICS_WITH_COUNT_QUERY } from './topics';
 import { TOPICS } from '@/features/blog/data/topics';
 
@@ -50,6 +51,26 @@ describe('topic counts', () => {
     expect(result.topics).toHaveLength(TOPICS.length);
     expect(result.topics.find((topic) => topic.slug.current === 'architecture')?.postCount).toBe(1);
     expect(result.topics.every((topic) => topic.slug.current && topic.displayName)).toBe(true);
+  });
+
+  it.each(['primary', 'legacy'])('groups the AI article under the new slug in %s mode during the rollout', async (mode) => {
+    vi.stubEnv('SANITY_TOPIC_MODEL', mode);
+    const storedTopic = {
+      ...AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC,
+      displayName: 'AI-Assisted Development',
+      slug: { current: LEGACY_AI_TOPIC_SLUG },
+    };
+    const post = { _id: 'cecb1ab3-1182-4de2-9955-703b1d0a87cd' };
+    const data = mode === 'primary'
+      ? { allPost: [{ ...post, primaryTopic: storedTopic }], allTopic: [storedTopic] }
+      : { allPost: [post] };
+    const query = vi.fn().mockResolvedValue({ data });
+    vi.mocked(getClient).mockReturnValue({ query } as unknown as ReturnType<typeof getClient>);
+
+    const { topics } = await getTopicsWithCount();
+
+    expect(topics).toContainEqual({ ...AI_NATIVE_SOFTWARE_ENGINEERING_TOPIC, postCount: 1 });
+    expect(topics.some((topic) => topic.slug.current === LEGACY_AI_TOPIC_SLUG)).toBe(false);
   });
 
   it('does not request undeployed topic documents in legacy mode', () => {

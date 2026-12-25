@@ -18,7 +18,7 @@ const request = (path: string) => new NextRequest(`https://dangz.dev${path}`);
 
 beforeEach(() => {
   vi.mocked(getTopicsWithCount).mockResolvedValue({
-    topics: [topic('architecture', 10), topic('performance', 2), topic('ai-assisted-development', 0)],
+    topics: [topic('architecture', 10), topic('performance', 2), topic('ai-native-software-engineering', 0)],
     totalPostCount: 12,
   });
 });
@@ -71,7 +71,7 @@ describe('legacy topic HTTP redirects', () => {
   });
 
   it('leaves an empty canonical topic page one to the route not-found boundary', async () => {
-    const response = await proxy(request('/blog/topics/ai-assisted-development/page/1'));
+    const response = await proxy(request('/blog/topics/ai-native-software-engineering/page/1'));
 
     expect(response.headers.get('location')).toBeNull();
   });
