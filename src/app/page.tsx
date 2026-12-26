@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ProfessionalTitle from '@/components/layout/ProfessionalTitle';
 import { Button } from '@/components/ui';
 import { links } from '@/data/siteMetadata';
 import { contactAnalytics } from '@/utils/contactAnalytics';
@@ -20,7 +21,7 @@ export default function HomePage() {
     <article className="mx-auto max-w-6xl pb-8">
       <div className="grid gap-8 pt-8 md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-20">
         <div className="max-w-3xl">
-          <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-accent-light dark:text-accent-dark">Senior Frontend Engineer · AI-native</p>
+          <ProfessionalTitle className="mb-5" />
           <h1 className="font-heading text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
             Hi, I’m Daniele.
           </h1>
