@@ -1,3 +1,5 @@
+import { professionalRole } from '@/data/siteMetadata';
+
 const skills = [
   {
     label: 'Product & UI',
@@ -38,18 +40,34 @@ const skills = [
   },
 ] as const;
 
-const experience = [
+type ExperienceEntry = Readonly<{
+  role: string;
+  specialty?: string;
+  company: string;
+  period: string;
+  summary: string | readonly string[];
+}>;
+
+const experience: readonly ExperienceEntry[] = [
   {
-    role: 'Senior Product Engineer',
+    role: professionalRole.title,
+    specialty: professionalRole.specialty,
     company: 'Cycloid',
     period: 'Jul 2026 - present',
-    summary: 'I rejoined Cycloid to help the team on the current product and build its next-generation platform. On the current product, I deliver features and fixes for enterprise customers across frontend and backend, in a domain I know well. On the new platform, I steer coding agents from specs through implementation, own features end to end, and help shape product and UI/UX decisions. I review changes, manually test behavior, and keep refining the experience throughout development. We work on a Vue 3, Nuxt 4, TypeScript and Node.js stack, using Claude Code and Codex every day.',
+    summary: [
+      'I rejoined Cycloid to support its existing product and help build its next-generation platform. My role here involved product decisions, UI/UX, and full-stack feature delivery.',
+      'I help define specs, engineer harness and context, and build reusable skills and guardrails. I coordinate parallel development, review implementations, test functionality and usability, and improve engineering processes and CI/CD performance.',
+      'We work with Vue 3, Nuxt 4, TypeScript and Node.js in an AI-native environment, using Claude Code and Codex daily.',
+    ],
   },
   {
     role: 'Independent Software Engineer',
     company: 'dangz.dev',
     period: 'Oct 2025 - Jun 2026',
-    summary: 'Between contracts, I built complex React and Next.js applications to deepen my expertise in the modern React ecosystem, including the App Router, headless CMS integrations and modern state/data patterns. I also started this blog to write about frontend architecture and scalable UI engineering, and sharpened my AI-assisted development workflow with Claude Code and Cursor. My technical writing continues alongside my work at Cycloid.',
+    summary: [
+      'Between contracts, I started dangz.dev to share what I was learning from building web applications. I began with practical articles about frontend architecture and performance, drawing on projects I built, including this site.',
+      'Over time, the blog grew to cover accessibility, full-stack development, and how coding agents are changing the way I build and review software.',
+    ],
   },
   {
     role: 'Senior Frontend Engineer',

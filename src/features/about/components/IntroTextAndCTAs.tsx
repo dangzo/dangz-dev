@@ -1,12 +1,11 @@
+import ProfessionalTitle from '@/components/layout/ProfessionalTitle';
 import { Heading, Text } from '@/components/ui';
 import IntroCTAs from './IntroCTAs';
 
 export default function IntroTextAndCTAs() {
   return (
     <section className="mx-auto mb-10 max-w-3xl md:mb-14">
-      <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-accent-light dark:text-accent-dark">
-        Senior Frontend Engineer · AI-native
-      </p>
+      <ProfessionalTitle className="mb-4" />
       <Heading as="h1">Hi, I'm Daniele.</Heading>
       <Text size="large">
         I've been building software since 2013, starting as a full-stack developer.
