@@ -1,11 +1,23 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 import { parseBody } from 'next-sanity/webhook';
-import { HOMEPAGE_SETTINGS_TYPE } from '@/data/homepageSettings';
+import { PAGE_COPY_DOCUMENTS } from '@/data/pageCopy';
 import { CMS_CONTENT_CACHE_TAG, SEARCH_CORPUS_CACHE_TAG } from '@/api/apollo-client';
 
+const pageCopyInvalidation = {
+  [PAGE_COPY_DOCUMENTS.global.type]: { paths: ['/', '/about'], tags: [PAGE_COPY_DOCUMENTS.global.cacheTag] },
+  [PAGE_COPY_DOCUMENTS.home.type]: { paths: ['/'], tags: [PAGE_COPY_DOCUMENTS.home.cacheTag, CMS_CONTENT_CACHE_TAG] },
+  [PAGE_COPY_DOCUMENTS.about.type]: { paths: ['/about'], tags: [PAGE_COPY_DOCUMENTS.about.cacheTag] },
+} as const;
+
+type PageCopyType = keyof typeof pageCopyInvalidation;
+
+const isPageCopyType = (type: unknown): type is PageCopyType => (
+  typeof type === 'string' && Object.hasOwn(pageCopyInvalidation, type)
+);
+
 type WebhookBody = Readonly<{
-  _type: 'post' | 'topic' | 'tag' | typeof HOMEPAGE_SETTINGS_TYPE;
+  _type: 'post' | 'topic' | 'tag' | PageCopyType;
   operation?: 'create' | 'update' | 'delete';
   slug?: Readonly<{ current?: string }>;
   previousSlug?: string;
@@ -18,7 +30,8 @@ const isWebhookBody = (value: unknown): value is WebhookBody => {
   }
 
   return value._type === 'post' || value._type === 'topic'
-    || value._type === 'tag' || value._type === HOMEPAGE_SETTINGS_TYPE;
+    || value._type === 'tag'
+    || isPageCopyType(value._type);
 };
 
 const parseWebhookBody = async (request: NextRequest, secret: string) => {
@@ -62,15 +75,22 @@ export async function POST(request: NextRequest) {
   }
 
   const body = payload.body;
-  if (body._type === HOMEPAGE_SETTINGS_TYPE) {
-    revalidatePath('/');
-    revalidateTag(CMS_CONTENT_CACHE_TAG, { expire: 0 });
+  if (isPageCopyType(body._type)) {
+    const { paths, tags } = pageCopyInvalidation[body._type];
+
+    for (const path of paths) {
+      revalidatePath(path);
+    }
+
+    for (const tag of tags) {
+      revalidateTag(tag, { expire: 0 });
+    }
 
     return NextResponse.json({
       ok: true,
       type: body._type,
       operation: body.operation ?? 'unknown',
-      revalidated: ['/'],
+      revalidated: paths,
     });
   }
 

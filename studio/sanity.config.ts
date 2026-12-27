@@ -1,13 +1,20 @@
 import { defineConfig } from 'sanity';
-import { structureTool } from 'sanity/structure';
+import { defineLocaleResourceBundle } from 'sanity/i18n';
+import { structureLocaleNamespace, structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemaTypes';
 import { codeInput } from '@sanity/code-input';
 import { graphiQLTool } from 'sanity-plugin-graphiql';
 import { table } from '@sanity/table';
 import { TopicPostsView } from './components/TopicPostsView';
-import { HOMEPAGE_SETTINGS_ID, HOMEPAGE_SETTINGS_TYPE } from '../src/data/homepageSettings';
 import { TOPICS } from '../src/data/blogTopics';
+import { PAGE_COPY_DOCUMENTS } from '../src/data/pageCopy';
+
+const pageCopySingletons = [
+  { id: 'global', documentId: PAGE_COPY_DOCUMENTS.global.id, schemaType: PAGE_COPY_DOCUMENTS.global.type },
+  { id: 'home', documentId: PAGE_COPY_DOCUMENTS.home.id, schemaType: PAGE_COPY_DOCUMENTS.home.type },
+  { id: 'about', documentId: PAGE_COPY_DOCUMENTS.about.id, schemaType: PAGE_COPY_DOCUMENTS.about.type },
+];
 
 export default defineConfig({
   name: 'default',
@@ -16,10 +23,27 @@ export default defineConfig({
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || '',
   dataset: process.env.SANITY_STUDIO_DATASET || '',
 
+  i18n: {
+    bundles: [
+      defineLocaleResourceBundle({
+        locale: 'en-US',
+        namespace: structureLocaleNamespace,
+        resources: {
+          'page-copy-title.General': 'General',
+          'page-copy-title.Home': 'Home',
+          'page-copy-title.About': 'About',
+          // Keep the standard creation title for other document types.
+          'panes.document-header-title.new.text': '$t(structure:page-copy-title.{{schemaType}}, {"defaultValue": "New {{schemaType}}"})',
+          'browser-document-title.new-document': '$t(structure:page-copy-title.{{schemaType}}, {"defaultValue": "New {{schemaType}}"})',
+        },
+      }),
+    ],
+  },
+
   document: {
+    singletons: pageCopySingletons,
     newDocumentOptions: (items, { creationContext }) => items.filter((item) => (
       item.templateId !== 'tag'
-      && item.templateId !== HOMEPAGE_SETTINGS_TYPE
       && (item.templateId !== 'topic' || creationContext.type === 'structure')
     )),
     actions: (actions, { schemaType, documentId }) => {
@@ -27,7 +51,7 @@ export default defineConfig({
         return [];
       }
 
-      if (schemaType === HOMEPAGE_SETTINGS_TYPE) {
+      if (pageCopySingletons.some((item) => item.schemaType === schemaType)) {
         return actions.filter((action) => action.action !== 'duplicate');
       }
 
@@ -44,14 +68,16 @@ export default defineConfig({
   plugins: [
     structureTool({
       structure: (S) => S.list().title('Content').items([
-        S.documentTypeListItem('post').title('Posts'),
-        S.documentTypeListItem('topic').title('Topics'),
+        ...pageCopySingletons.map(({ id }) => S.listItem().singleton(id)),
         S.listItem()
-          .title('Homepage')
-          .id(HOMEPAGE_SETTINGS_ID)
-          .child(S.document().schemaType(HOMEPAGE_SETTINGS_TYPE).documentId(HOMEPAGE_SETTINGS_ID).title('Homepage')),
+          .id('blog')
+          .title('Blog')
+          .child(S.list().id('blog').title('Blog').items([
+            S.documentTypeListItem('post').title('Posts'),
+            S.documentTypeListItem('topic').title('Topics'),
+          ])),
         S.divider(),
-        ...S.documentTypeListItems().filter((item) => !['post', 'topic', 'tag', HOMEPAGE_SETTINGS_TYPE].includes(item.getId() || '')),
+        ...S.documentTypeListItems().filter((item) => !['post', 'topic', 'tag'].includes(item.getId() || '')),
       ]),
       defaultDocumentNode: (S, { schemaType }) => {
         if (schemaType === 'topic') {

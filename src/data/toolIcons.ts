@@ -1,0 +1,31 @@
+const localToolIcons = [
+  'aggrid', 'agile', 'aws', 'claude-code', 'codex', 'copilot', 'css3', 'cursor',
+  'cypress', 'datadog', 'design-components', 'docker', 'figma', 'github', 'graphql',
+  'highcharts', 'html5', 'javascript', 'jest', 'jotai', 'materialui', 'netlify',
+  'nextjs', 'nodejs', 'nuxtjs', 'pinia', 'playwright', 'react-query', 'react',
+  'redux', 'remix', 'rest', 'sass', 'sentry', 'storybook', 'swagger',
+  'tailwindcss', 'testing-library', 'typescript', 'vercel', 'vite', 'vitest',
+  'vscode', 'vue', 'vuetify', 'webpack', 'zustand',
+] as const;
+
+type LocalToolIcon = typeof localToolIcons[number];
+
+const normalizeName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+const iconAliases = new Map<string, LocalToolIcon>([
+  ['githubcopilot', 'copilot'],
+  ['mui', 'materialui'],
+  ['nuxt', 'nuxtjs'],
+  ['openapi', 'swagger'],
+  ['restopenapi', 'swagger'],
+  ['tanstackquery', 'react-query'],
+  ['visualstudiocode', 'vscode'],
+]);
+
+const iconsByName = new Map(localToolIcons.map((icon) => [normalizeName(icon), icon]));
+
+export function getLocalToolIcon(name: string) {
+  const key = normalizeName(name);
+
+  return iconAliases.get(key) ?? iconsByName.get(key);
+}
