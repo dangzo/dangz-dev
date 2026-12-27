@@ -11,7 +11,7 @@ test.describe('About Page', () => {
     }).first();
 
     await expect(introSection.getByRole('heading', { level: 1, name: /hi, i[’']m daniele/i })).toBeVisible();
-    await expect(introSection.getByText('Senior Frontend Engineer · AI-native', { exact: true })).toBeVisible();
+    await expect(introSection.getByText('Senior Software Engineer · AI-native', { exact: true })).toBeVisible();
     await expect(introSection.getByText('AI-native software engineering', { exact: true })).toBeVisible();
 
     const resumeBtn = introSection.getByRole('link', { name: /download my resume/i });
@@ -72,8 +72,17 @@ test.describe('About Page', () => {
     await expect(journeySection.getByRole('heading', { level: 3, name: /earlier roles/i })).toBeVisible();
 
     await expect(journeySection.getByText(/apr 2023 - aug 2025/i)).toBeVisible();
-    await expect(journeySection.getByRole('heading', { level: 3, name: /senior product engineer.*cycloid/i })).toBeVisible();
-    await expect(journeySection.getByText('Jul 2026 - present', { exact: true })).toBeVisible();
+    const cycloidHeading = journeySection.getByRole('heading', { level: 3, name: /senior software engineer.*cycloid/i });
+    await expect(cycloidHeading).toBeVisible();
+
+    const cycloidCard = cycloidHeading.locator('..');
+    await expect(cycloidCard.getByRole('paragraph')).toHaveText([
+      'Frontend & Product Engineering · AI-native development',
+      'Jul 2026 - present',
+      'I rejoined Cycloid to support its existing product and help build its next-generation platform. My role here involved product decisions, UI/UX, and full-stack feature delivery.',
+      'I help define specs, engineer harness and context, and build reusable skills and guardrails. I coordinate parallel development, review implementations, test functionality and usability, and improve engineering processes and CI/CD performance.',
+      'We work with Vue 3, Nuxt 4, TypeScript and Node.js in an AI-native environment, using Claude Code and Codex daily.',
+    ]);
     await expect(journeySection.getByRole('heading', { level: 3, name: /dangz\.dev/i })).toBeVisible();
 
     await expect(journeySection.getByRole('heading', { level: 3 })).toHaveCount(7);
