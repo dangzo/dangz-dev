@@ -9,11 +9,13 @@ export default function IntroTextAndCTAs({ professionalTitle, introduction }: Re
   introduction: PageRichText;
 }>) {
   return (
-    <section className="mx-auto mb-10 max-w-3xl md:mb-14">
-      <ProfessionalTitle className="mb-4" title={professionalTitle} />
-      <Heading as="h1">Hi, I'm Daniele.</Heading>
-      <FormattedPageCopy value={introduction} size="large" />
-      <IntroCTAs />
+    <section className="mb-10 md:mb-14">
+      <div className="max-w-3xl">
+        <ProfessionalTitle className="mb-4" title={professionalTitle} />
+        <Heading as="h1">Hi, I'm Daniele.</Heading>
+        <FormattedPageCopy value={introduction} size="large" />
+        <IntroCTAs />
+      </div>
     </section>
   );
 }

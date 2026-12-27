@@ -123,6 +123,24 @@ export type AboutPageCopy = {
     _type: 'workStep'
     _key: string
   }>
+  workingWithOthers?: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal'
+    listItem?: never
+    markDefs?: Array<{
+      href?: string
+      _type: 'link'
+      _key: string
+    }>
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
   experience?: {
     heading?: string
     entries?: Array<{
@@ -150,6 +168,26 @@ export type AboutPageCopy = {
         _key: string
       }>
       _type: 'experienceEntry'
+      _key: string
+    }>
+  }
+  engineeringExpertise?: {
+    domains?: Array<{
+      title?: string
+      description?: string
+      technologies?: Array<{
+        name?: string
+        icon?: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          _type: 'image'
+        }
+        _type: 'selectedTool'
+        _key: string
+      }>
+      _type: 'expertiseDomain'
       _key: string
     }>
   }

@@ -82,11 +82,11 @@ Open **General**, **Home**, or **About** directly under **Content** in Sanity St
 | --- | --- |
 | **General** | Professional title above the Home and About introductions |
 | **Home** | Hero title and formatted description, featured article, and the Let’s keep in touch description |
-| **About** | Formatted introduction, How I work blocks, Experience heading and entries, Selected tools sections and tools, and formatted Beyond the stack text |
+| **About** | Formatted introduction, How I work blocks, formatted Teamwork & Ownership text, Experience heading and entries, Engineering expertise domains, descriptions, and technologies, and formatted Beyond the stack text |
 
-Use the optional second line to choose where either title breaks. Formatted descriptions support paragraphs, bold, italics, and links. In About, arrange blocks, experience entries, tool sections, and tools in the order they should appear. Experience dates are text labels, so you can enter values such as `Jul 2026`, `2015`, or `Present`.
+Use the optional second line to choose where either title breaks. Formatted descriptions support paragraphs, bold, italics, and links. In About, arrange blocks, experience entries, expertise domains, and technologies in the order they should appear. The first four experience entries appear by default, and any remaining entries are available under **Earlier roles**. Experience dates are text labels, so you can enter values such as `Jul 2026`, `2015`, or `Present`.
 
-For a tool, reuse a matching bundled icon, use **Find icon** to select a result from Simple Icons, or upload an SVG, PNG, or WebP. A tool can display its name alone. Removing every tool section hides Selected tools and its About shortcut.
+Each expertise domain has a title and short description. Technologies are optional and can display their names alone, use matching bundled icons, or show images added through **Find icon** or an SVG, PNG, or WebP upload. Existing About documents use the six built-in domains until you publish **Engineering expertise**. An empty published expertise section hides the section and its About shortcut. Legacy Selected tools data is retained for recovery.
 
 Studio starts new documents with the site’s existing copy. The Home form uses the existing Homepage document and keeps its featured article selection. Existing documents can show empty hero fields because Studio applies the defaults only at document creation. The site uses its built-in copy for any fields the editor has yet to fill and keeps serving published copy while you edit drafts. After publishing, the webhook refreshes the affected pages on their next visit. Changes also flow through the hourly cache refresh.
 

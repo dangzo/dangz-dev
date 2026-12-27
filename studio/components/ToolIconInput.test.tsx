@@ -40,7 +40,7 @@ let asset: string | undefined;
 const fetchCatalog = vi.fn<typeof fetch>();
 const onChange = vi.fn();
 const inputProps = {
-  path: ['selectedTools', 'groups', { _key: 'system' }, 'tools', { _key: 'rust' }, 'icon'],
+  path: ['engineeringExpertise', 'domains', { _key: 'system' }, 'technologies', { _key: 'rust' }, 'icon'],
   onChange,
   renderDefault: () => <button>Upload image</button>,
 } as unknown as InputProps;
@@ -64,7 +64,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('Selected tools icon editor', () => {
+describe('Technology icon editor', () => {
   it('keeps the normal upload and identifies the bundled icon for known names', () => {
     name = 'Next.js';
     asset = undefined;

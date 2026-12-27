@@ -42,7 +42,7 @@ const experienceEntry = defineArrayMember({
 
 const selectedTool = defineArrayMember({
   name: 'selectedTool',
-  title: 'Tool',
+  title: 'Technology',
   type: 'object',
   fields: [
     defineField({ name: 'name', type: 'string', validation: (rule) => rule.required() }),
@@ -51,7 +51,7 @@ const selectedTool = defineArrayMember({
       type: 'image',
       components: { input: ToolIconInput },
       options: { accept: 'image/svg+xml,image/png,image/webp' },
-      description: 'Upload an SVG, PNG, or WebP, or use Find icon to import a logo by tool name.',
+      description: 'Upload an SVG, PNG, or WebP, or use Find icon to import a logo by technology name.',
     }),
   ],
   preview: { select: { title: 'name', media: 'icon' } },
@@ -65,6 +65,18 @@ const toolGroup = defineArrayMember({
     defineField({ name: 'title', type: 'string', validation: (rule) => rule.required() }),
     defineField({ name: 'tools', type: 'array', of: [selectedTool] }),
   ],
+});
+
+const expertiseDomain = defineArrayMember({
+  name: 'expertiseDomain',
+  title: 'Domain',
+  type: 'object',
+  fields: [
+    defineField({ name: 'title', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'description', type: 'text', rows: 3, validation: (rule) => rule.required() }),
+    defineField({ name: 'technologies', type: 'array', of: [selectedTool] }),
+  ],
+  preview: { select: { title: 'title', subtitle: 'description' } },
 });
 
 const globalPageCopy = defineType({
@@ -86,13 +98,14 @@ const aboutPageCopy = defineType({
   type: 'document',
   initialValue: {
     ...DEFAULT_PAGE_COPY.about,
-    selectedTools: { _type: 'object', ...DEFAULT_PAGE_COPY.about.selectedTools },
+    engineeringExpertise: { _type: 'object', ...DEFAULT_PAGE_COPY.about.engineeringExpertise },
   },
   groups: [
     { name: 'intro', title: 'Introduction', default: true },
     { name: 'work', title: 'How I work' },
+    { name: 'teamwork', title: 'Teamwork & Ownership' },
     { name: 'experience', title: 'Experience' },
-    { name: 'tools', title: 'Selected tools' },
+    { name: 'expertise', title: 'Engineering expertise' },
     { name: 'beyond', title: 'Beyond the stack' },
   ],
   fields: [
@@ -104,6 +117,7 @@ const aboutPageCopy = defineType({
       type: 'array',
       of: [workStep],
     }),
+    formattedDescription('workingWithOthers', 'Teamwork & Ownership', 'teamwork'),
     defineField({
       name: 'experience',
       title: 'Experience',
@@ -115,9 +129,19 @@ const aboutPageCopy = defineType({
       ],
     }),
     defineField({
+      name: 'engineeringExpertise',
+      title: 'Engineering expertise',
+      group: 'expertise',
+      type: 'object',
+      fields: [
+        defineField({ name: 'domains', type: 'array', of: [expertiseDomain] }),
+      ],
+    }),
+    defineField({
       name: 'selectedTools',
       title: 'Selected tools',
-      group: 'tools',
+      hidden: true,
+      readOnly: true,
       type: 'object',
       fields: [
         defineField({ name: 'groups', title: 'Tool sections', type: 'array', of: [toolGroup] }),

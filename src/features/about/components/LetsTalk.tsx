@@ -7,9 +7,9 @@ function LetsTalk() {
     <div
       className="
         text-center
-        mt-10 rounded-2xl border border-border-light/70 bg-primary-50/90 p-6
+        rounded-2xl border border-border-light/70 bg-primary-50/90 p-6
         dark:border-border-dark/60 dark:bg-background-secondary-dark/30
-        dark:shadow-none md:mt-12 md:p-8
+        dark:shadow-none md:p-8
       "
     >
       <Heading as="h2" className="flex items-center justify-center mb-3">

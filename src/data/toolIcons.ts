@@ -13,7 +13,9 @@ type LocalToolIcon = typeof localToolIcons[number];
 const normalizeName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const iconAliases = new Map<string, LocalToolIcon>([
+  ['css', 'css3'],
   ['githubcopilot', 'copilot'],
+  ['html', 'html5'],
   ['mui', 'materialui'],
   ['nuxt', 'nuxtjs'],
   ['openapi', 'swagger'],
