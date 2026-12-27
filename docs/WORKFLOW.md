@@ -24,7 +24,7 @@ For definition changes, check frontmatter, YAML/TOML, links/symlinks, and `git d
 
 - Use Node/Yarn from root `package.json`; install both workspaces with `yarn install --frozen-lockfile` and keep the single lockfile.
 - Upgrade `sanity` and `@sanity/vision` together in the root and Studio manifests. With different Sanity versions, Yarn Classic can resolve Studio plugin peers against the root version and produce incompatible plugin types.
-- Run the site with `yarn dev`, Studio with `yarn workspace studio dev`. Configure root `.env` and `studio/.env`; read Studio variable names from config/CLI files. Keep `SANITY_API_READ_ONLY_TOKEN` (preview), `SANITY_API_WRITE_TOKEN` (reactions), and `SANITY_REVALIDATE_SECRET` (webhook) server-side.
+- Run the site with `yarn dev`, Studio with `yarn workspace studio dev`. Configure root `.env` and `studio/.env`; read Studio variable names from config/CLI files. Keep `SANITY_API_READ_ONLY_TOKEN` (preview), `SANITY_API_WRITE_TOKEN` (reactions), and `SANITY_REVALIDATE_SECRET` (webhook) server-side. Set `SANITY_TOPIC_MODEL=primary` to read topics from Sanity; without it, newer posts show no topic. See [BLOG_TOPICS](BLOG_TOPICS.md).
 - `LOCAL_EDITORIAL_PREVIEW=true yarn dev` overrides known Home/listing summaries from `src/data/blogTopics.ts` in development only. Omit it to compare CMS excerpts. Remove the helper only after migrated CMS excerpts are verified; production and search continue using CMS copy.
 
 ## Validate the affected behavior

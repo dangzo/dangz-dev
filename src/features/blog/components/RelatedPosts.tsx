@@ -17,7 +17,7 @@ export default function RelatedPosts({ posts }: RelatedPostsProps) {
     >
       <h2
         id="related-posts-heading"
-        className="font-heading text-xl md:text-3xl font-semibold text-main-light dark:text-main-dark text-center"
+        className="font-heading text-xl md:text-3xl font-semibold text-main-light dark:text-main-dark"
       >
         What to read next
       </h2>

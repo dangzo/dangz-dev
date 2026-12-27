@@ -102,7 +102,7 @@ const CodeSnippet = ({ value }: Readonly<CodeBlockProps>) => {
           .code-block-shiki .shiki code .line {
             display: block;
             min-height: 1.5em;
-            padding-left: 3rem;
+            padding-left: 2rem;
             position: relative;
             white-space: pre;
           }
@@ -115,7 +115,7 @@ const CodeSnippet = ({ value }: Readonly<CodeBlockProps>) => {
             left: 0;
             position: absolute;
             text-align: right;
-            width: 2.1rem;
+            width: 1.3rem;
           }
         `}</style>
     </div>

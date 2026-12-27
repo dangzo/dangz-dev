@@ -12,6 +12,14 @@ async function expectCentered(locator: Locator, viewportWidth: number) {
   }).toBeLessThanOrEqual(2);
 }
 
+async function expectBox(locator: Locator, x: number, width?: number) {
+  await expect.poll(async () => (await locator.boundingBox())?.x).toBe(x);
+
+  if (width !== undefined) {
+    await expect.poll(async () => (await locator.boundingBox())?.width).toBe(width);
+  }
+}
+
 async function stubReactions(page: Page) {
   await page.route('**/api/reactions?*', async (route) => {
     await route.fulfill({
@@ -126,8 +134,8 @@ for (const theme of ['light', 'dark'] as const) {
       await stubReactions(page);
     });
 
-    for (const width of [390, 768, 1024, 1152, 1279, 1280, 1440]) {
-      test(`keeps article and reactions centered at ${width}px, including headingless posts`, async ({ page }) => {
+    for (const width of [390, 768, 1023, 1024, 1072, 1280, 1440]) {
+      test(`left-aligns the article with the page frame at ${width}px, including headingless posts`, async ({ page }) => {
         await page.setViewportSize({ width, height: 960 });
         await page.goto('/blog/stable-visual-regression-tests');
         await page.evaluate(() => document.fonts.ready);
@@ -136,20 +144,25 @@ for (const theme of ['light', 'dark'] as const) {
         const content = page.getByRole('region', { name: 'Article content', exact: true });
         const body = content.locator('[data-article-body]');
         const reactions = content.locator('[aria-label="Reactions"]');
+        const title = page.getByRole('heading', { level: 1 });
+        const frameWidth = Math.min(1152, width - (width >= 640 ? 48 : 32));
+        const frameX = (width - frameWidth) / 2;
+        // From 1024px the contents rail (240px) and its 48px gap sit left of the body.
+        const bodyOffset = width >= 1024 ? 288 : 0;
+        const bodyWidth = Math.min(736, frameWidth - bodyOffset);
 
         await expect(reactions).toBeAttached();
-        await expectCentered(page.getByRole('heading', { level: 1 }), width);
-        await expect.poll(async () => (await page.getByRole('heading', { level: 1 }).boundingBox())?.width)
-          .toBe(Math.min(1152, width - (width >= 640 ? 48 : 32)));
-        await expectCentered(body, width);
-        await expectCentered(reactions, width);
+        await expectBox(title, frameX, frameWidth);
+        await expect(title).toHaveCSS('text-align', /^(?:start|left)$/);
+        await expectBox(body, frameX + bodyOffset, bodyWidth);
+        await expectBox(reactions, frameX + bodyOffset, bodyWidth);
         await expectCentered(page.locator('footer'), width);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
         const toggle = page.getByRole('button', { name: 'Show Table of Contents' });
         const navigation = page.getByRole('navigation', { name: 'Table of contents' });
 
-        if (width < 1280) {
+        if (width < 1024) {
           await expect(toggle).toBeVisible();
           await expect(toggle).toHaveAttribute('aria-expanded', 'false');
           await expect(navigation).toBeHidden();
@@ -159,10 +172,8 @@ for (const theme of ['light', 'dark'] as const) {
         } else {
           await expect(toggle).toBeHidden();
           await expect(navigation).toBeVisible();
+          await expectBox(page.locator('[data-article-toc]'), frameX, 240);
         }
-
-        const readingWidth = (await body.boundingBox())?.width;
-        expect(readingWidth).toBeGreaterThan(0);
 
         await page.goto('/blog/fixture-post-4');
         const headinglessBody = page.getByRole('region', { name: 'Article content', exact: true }).locator('[data-article-body]');
@@ -170,18 +181,10 @@ for (const theme of ['light', 'dark'] as const) {
         await expect(headinglessBody.locator('p').first()).toBeVisible();
         await expect(page.getByRole('navigation', { name: 'Table of contents' })).toHaveCount(0);
         await expect(page.getByRole('button', { name: /(?:Show|Hide) Table of Contents/ })).toHaveCount(0);
-        await expectCentered(page.getByRole('heading', { level: 1 }), width);
-        await expect.poll(async () => (await page.getByRole('heading', { level: 1 }).boundingBox())?.width)
-          .toBe(Math.min(1152, width - (width >= 640 ? 48 : 32)));
-        await expectCentered(headinglessBody, width);
+        await expectBox(page.getByRole('heading', { level: 1 }), frameX, frameWidth);
+        await expectBox(headinglessBody, frameX, Math.min(736, frameWidth));
         await expect(headinglessBody.locator('[aria-label="Reactions"]')).toBeAttached();
-        await expectCentered(headinglessBody.locator('[aria-label="Reactions"]'), width);
-        if (width < 1280) {
-          await expect.poll(async () => (await headinglessBody.boundingBox())?.width).toBe(readingWidth);
-        } else {
-          await expect.poll(async () => (await headinglessBody.boundingBox())?.width).toBeGreaterThanOrEqual(readingWidth ?? 0);
-          await expect.poll(async () => (await headinglessBody.boundingBox())?.width).toBeLessThanOrEqual(770);
-        }
+        await expectBox(headinglessBody.locator('[aria-label="Reactions"]'), frameX, Math.min(736, frameWidth));
       });
     }
 
@@ -190,7 +193,7 @@ for (const theme of ['light', 'dark'] as const) {
         await page.setViewportSize({ width, height: 600 });
         await page.goto('/blog/fixture-post-3');
 
-        if (width < 1280) {
+        if (width < 1024) {
           await page.getByRole('button', { name: 'Show Table of Contents' }).click();
         }
 
@@ -232,7 +235,7 @@ for (const theme of ['light', 'dark'] as const) {
         await expect(page).toHaveURL(url => url.hash === href);
         await expect(page.getByRole('region', { name: 'Article content', exact: true }).locator('[data-article-body] h2, [data-article-body] h3').last()).toBeFocused();
 
-        if (width < 1280) {
+        if (width < 1024) {
           await expect(page.getByRole('button', { name: 'Show Table of Contents' })).toHaveAttribute('aria-expanded', 'false');
         }
       });
@@ -264,7 +267,8 @@ for (const theme of ['light', 'dark'] as const) {
       const content = page.getByRole('region', { name: 'Article content', exact: true });
       const finalHeading = content.locator('[data-article-body] h2, [data-article-body] h3').last();
 
-      await expect(content.locator('[aria-label="Reactions"]')).toBeAttached();
+      // The header reactions load late and push the article down.
+      await expect(page.locator('[aria-label="Reactions"]')).toHaveCount(2);
       await expect(content.locator('[aria-label="Reactions loading"]')).toHaveCount(0);
       await content.locator('img').first().evaluate(async (element) => {
         await (element as HTMLImageElement).decode();

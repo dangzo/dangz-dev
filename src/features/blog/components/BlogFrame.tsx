@@ -15,7 +15,7 @@ export default function BlogFrame({ children, heading, sidebar }: BlogFrameProps
 
   if (isListing) {
     return (
-      <article className="mx-auto max-w-6xl sm:py-4 md:py-12">
+      <article className="sm:py-4 md:py-12">
         {heading}
         <div className="mt-6 border-t border-border-light dark:border-border-dark">
           {sidebar}
@@ -28,8 +28,8 @@ export default function BlogFrame({ children, heading, sidebar }: BlogFrameProps
   }
 
   return (
-    <article className="group/article mx-auto max-w-6xl sm:py-4 md:py-12">
-      <div className="mx-auto max-w-6xl">
+    <article className="group/article sm:py-4 md:py-12">
+      <div>
         {heading}
         <div className="mt-4 hidden group-not-has-data-article-toc/article:block">
           <Link href="/blog" type="accent" size="small">
@@ -37,8 +37,8 @@ export default function BlogFrame({ children, heading, sidebar }: BlogFrameProps
           </Link>
         </div>
       </div>
-      <div className="mt-6 grid min-w-0 gap-6 border-t border-border-light pt-6 dark:border-border-dark xl:grid-cols-[240px_minmax(0,1fr)_240px] xl:gap-8 xl:group-not-has-data-article-toc/article:grid-cols-1">
-        <aside className="mx-auto w-full min-w-0 max-w-[70ch] group-not-has-data-article-toc/article:hidden xl:col-start-1 xl:row-start-1">
+      <div className="mt-6 grid min-w-0 gap-6 border-t border-border-light pt-6 dark:border-border-dark lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-8 lg:group-not-has-data-article-toc/article:grid-cols-1">
+        <aside className="w-full min-w-0 max-w-[46rem] group-not-has-data-article-toc/article:hidden lg:col-start-1 lg:row-start-1">
           {sidebar}
         </aside>
         {children}

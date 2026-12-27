@@ -114,7 +114,7 @@ export default function ToCNav({ items }: Readonly<ToCNavProps>) {
       const region = scrollRef.current;
       const activeLink = region?.querySelector<HTMLElement>('[aria-current="location"]');
 
-      if (!region || !activeLink || !window.matchMedia('(min-width: 1280px)').matches) {
+      if (!region || !activeLink || !window.matchMedia('(min-width: 1024px)').matches) {
         return;
       }
 
@@ -161,7 +161,7 @@ export default function ToCNav({ items }: Readonly<ToCNavProps>) {
 
   return (
     <div>
-      <div ref={scrollRef} onScroll={updateOverflow} className="max-h-[min(480px,60dvh)] overflow-y-auto pr-2 xl:max-h-[calc(100dvh-220px)]">
+      <div ref={scrollRef} onScroll={updateOverflow} className="max-h-[min(480px,60dvh)] overflow-y-auto pr-2 lg:max-h-[calc(100dvh-220px)]">
         <SidebarNav label="Table of contents">
           {items.map(item => (
             <SidebarNavItem

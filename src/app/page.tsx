@@ -23,7 +23,7 @@ export default async function HomePage() {
   const [global, copy] = await Promise.all([getGlobalPageCopy(), getHomePageCopy()]);
 
   return (
-    <article className="mx-auto max-w-6xl pb-8">
+    <article className="pb-8">
       <div className="grid gap-8 pt-8 md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-20">
         <div className="max-w-3xl">
           <ProfessionalTitle className="mb-5" title={global.professionalTitle} />
