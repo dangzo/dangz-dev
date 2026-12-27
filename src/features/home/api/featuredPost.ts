@@ -1,9 +1,8 @@
 import { cache } from 'react';
 import { CMS_CONTENT_CACHE_TAG } from '@/api/apollo-client';
 import sanityClient from '@/api/sanity-client';
-import { HOMEPAGE_SETTINGS_ID, HOMEPAGE_SETTINGS_TYPE } from '@/data/homepageSettings';
+import { DEFAULT_FEATURED_POST_ID, HOMEPAGE_SETTINGS_ID, HOMEPAGE_SETTINGS_TYPE } from '@/data/homepageSettings';
 
-const defaultPostId = 'cecb1ab3-1182-4de2-9955-703b1d0a87cd';
 const publishedClient = sanityClient.withConfig({
   apiVersion: '2025-02-19',
   perspective: 'published',
@@ -49,7 +48,7 @@ async function fetchFeaturedPost(): Promise<FeaturedPostResult | null> {
 
   return publishedClient.fetch<FeaturedPostResult | null>(
     featuredPostQuery,
-    { settingsType: HOMEPAGE_SETTINGS_TYPE, settingsId: HOMEPAGE_SETTINGS_ID, defaultPostId },
+    { settingsType: HOMEPAGE_SETTINGS_TYPE, settingsId: HOMEPAGE_SETTINGS_ID, defaultPostId: DEFAULT_FEATURED_POST_ID },
     { next: { revalidate: 3600, tags: [CMS_CONTENT_CACHE_TAG] } },
   );
 }

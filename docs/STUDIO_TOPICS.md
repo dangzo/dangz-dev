@@ -12,7 +12,7 @@ The receipt referenced private artifacts under `.tmp/topic-migration/issue-159-a
 
 Posts have one **Primary topic** and an **Excerpt** describing the reader benefit in one or two sentences, within 300 characters. Both are required for Studio publication. Missing or invalid values do not stop draft editing or autosave. Primary topics must reference a published topic with complete name, slug, description, and editorial guidance; weak or draft-ID references cannot pass publication validation. Sanity validation runs in Studio, so external API writers must enforce the same rules themselves.
 
-Use **Topics** to manage the curated list. Create a topic only when concrete writing establishes a distinct reader need, rather than adding a category for each technology. Inline creation from the post picker and global topic creation are disabled. The selected topic's description and editorial guidance appear below the picker. Topic names and descriptions remain editable; published slugs are locked and validation rejects slug changes or collisions across draft/published variants. Topics cannot be unpublished through Studio; the seeded six cannot be deleted, keeping historical redirect destinations available.
+Open **Blog → Topics** to manage the curated list. Create a topic only when concrete writing establishes a distinct reader need, rather than adding a category for each technology. Inline creation from the post picker and global topic creation are disabled. The selected topic's description and editorial guidance appear below the picker. Topic names and descriptions remain editable; published slugs are locked and validation rejects slug changes or collisions across draft/published variants. Topics cannot be unpublished through Studio; the seeded six cannot be deleted, keeping historical redirect destinations available.
 
 The topic's **Posts** view lists each logical article once, with separate published/draft assignment details and counts. A draft moving to another topic remains visible in the published topic's view until publication. Edit links use the base post ID. The view watches post and topic changes, including removed assignments, and supports retry after subscription errors.
 
@@ -54,18 +54,7 @@ The following commands write remote content and are **not** part of the code/dry
    ```
 
    Application checks the backup checksum, recomputes the plan with the current code, verifies the target dataset and unchanged post/topic/tag inventory, and sends one atomic transaction. Revision-guarded patches reject concurrent changes. Topic creates reject existing IDs. There are no publish/unpublish/delete operations. `pending.json` records the transaction before submission; `applied.json` records the actual returned revisions before read-back verification. Reusing an applied report performs no writes. If interrupted after commit, re-running the apply command recovers a missing receipt only when every resulting document exactly matches the reviewed outcome. Preserve all artifacts on errors; if the transaction did not commit, inspect its ID and generate a new dry run rather than deleting recovery records blindly.
-5. Configure the signed revalidation webhook for post, topic, legacy tag, and Homepage settings create/update/delete events. Keep draft/version triggers disabled. Its compatible GROQ filter is `_type in ["post", "topic", "tag", "homepageSettings"]`; use this projection to include prior article slugs on changes and deletions:
-
-   ```groq
-   {
-     "_type": coalesce(after()._type, before()._type),
-     "operation": delta::operation(),
-     "slug": coalesce(after().slug, before().slug),
-     "previousSlug": before().slug.current
-   }
-   ```
-
-   Retain the existing signing secret. The frontend handler already accepts this shape and expires shared content/search caches and affected routes.
+5. Configure the [signed Sanity revalidation webhook](WORKFLOW.md#configure-the-signed-sanity-revalidation-webhook) with the existing secret. Keep the prior-slug projection so edits and deletions refresh the affected article routes.
 6. Verify primary GraphQL queries and counts under published and authenticated preview perspectives before setting `SANITY_TOPIC_MODEL=primary`. Compare against the reviewed inventory and preserve its publication split: draft-only content must stay absent from public navigation, search, and sitemap. Check keyword searches, legacy redirects (including pagination), excerpts, Home, archives, and signed invalidation.
 7. Enable primary-model reads and deploy Studio with the new authoring flow. Exercise create/edit/preview/publish using a disposable test article; ensure invalid topics/excerpts block publication and incomplete drafts save. Remove that test article afterward through the normal editorial workflow. Remove the temporary `LOCAL_EDITORIAL_PREVIEW` helper only after CMS excerpts are verified.
 

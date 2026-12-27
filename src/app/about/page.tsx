@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getAboutPageCopy, getGlobalPageCopy } from '@/api/pageCopy';
 import {
   BeyondTheStack,
   Experience,
@@ -15,18 +16,20 @@ export const metadata: Metadata = {
   },
 };
 
-const sections = [
-  { id: 'how-i-work', label: 'How I work', component: HowIWork },
-  { id: 'journey', label: 'Experience', component: Experience },
-  { id: 'tools', label: 'Selected tools', component: SelectedTools },
-  { id: 'beyond', label: 'Beyond the stack', component: BeyondTheStack },
-  { id: 'contact', label: 'Let’s talk', component: LetsTalk },
-] as const;
+export default async function AboutPage() {
+  const [global, copy] = await Promise.all([getGlobalPageCopy(), getAboutPageCopy()]);
+  const toolGroups = copy.selectedTools.groups.filter((group) => group.tools?.length);
+  const sections = [
+    { id: 'how-i-work', label: 'How I work', content: <HowIWork steps={copy.howIWork} /> },
+    { id: 'journey', label: copy.experience.heading, content: <Experience {...copy.experience} /> },
+    ...(toolGroups.length ? [{ id: 'tools', label: 'Selected tools', content: <SelectedTools groups={toolGroups} /> }] : []),
+    { id: 'beyond', label: 'Beyond the stack', content: <BeyondTheStack description={copy.beyondTheStack} /> },
+    { id: 'contact', label: 'Let’s talk', content: <LetsTalk /> },
+  ];
 
-export default function AboutPage() {
   return (
     <article className="mx-auto max-w-6xl sm:py-4 md:py-12">
-      <IntroTextAndCTAs />
+      <IntroTextAndCTAs professionalTitle={global.professionalTitle} introduction={copy.introduction} />
 
       <nav aria-label="About sections" className="mb-12 flex flex-wrap justify-center gap-x-6 gap-y-3 border-y border-border-light py-5 text-sm font-medium dark:border-border-dark">
         {sections.map(({ id, label }) => (
@@ -36,9 +39,9 @@ export default function AboutPage() {
         ))}
       </nav>
 
-      {sections.map(({ id, label, component: Section }) => (
+      {sections.map(({ id, label, content }) => (
         <section key={id} id={id} aria-label={label} className="scroll-mt-8">
-          <Section />
+          {content}
         </section>
       ))}
     </article>

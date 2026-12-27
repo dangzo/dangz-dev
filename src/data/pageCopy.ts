@@ -1,0 +1,165 @@
+import aboutMeData from '../features/about/data/aboutMeData';
+import { HOMEPAGE_SETTINGS_ID, HOMEPAGE_SETTINGS_TYPE } from './homepageSettings';
+import { professionalRole } from './siteMetadata';
+
+export const PAGE_COPY_DOCUMENTS = {
+  global: { id: 'globalPageCopy', type: 'globalPageCopy', cacheTag: 'sanity-page-copy-global' },
+  home: { id: HOMEPAGE_SETTINGS_ID, type: HOMEPAGE_SETTINGS_TYPE, cacheTag: 'sanity-page-copy-home' },
+  about: { id: 'aboutPageCopy', type: 'aboutPageCopy', cacheTag: 'sanity-page-copy-about' },
+} as const;
+
+export function isPageCopyLink(href: unknown): href is string {
+  return typeof href === 'string' && /^(https?:\/\/|mailto:|tel:|\/(?![\\/])|#)/i.test(href);
+}
+
+export type PageTitle = Readonly<{ line1: string; line2?: string }>;
+
+type TextSpan = {
+  _type: 'span';
+  _key: string;
+  text: string;
+  marks?: string[];
+};
+
+export type PageParagraph = {
+  _type: 'block';
+  _key: string;
+  style?: 'normal';
+  children: TextSpan[];
+  markDefs?: { _type: string; _key: string; href?: string }[];
+};
+
+export type PageRichText = PageParagraph[];
+
+export type WorkStep = Readonly<{
+  _type: 'workStep';
+  _key: string;
+  title: string;
+  description: PageRichText;
+}>;
+
+export type ExperienceEntry = Readonly<{
+  _type: 'experienceEntry';
+  _key: string;
+  title: string;
+  company: string;
+  specialty?: string;
+  start: string;
+  end: string;
+  description: PageRichText;
+}>;
+
+export type SelectedTool = Readonly<{
+  _type: 'selectedTool';
+  _key: string;
+  name: string;
+  iconUrl?: string;
+}>;
+
+export type ToolGroup = Readonly<{
+  _type: 'toolGroup';
+  _key: string;
+  title: string;
+  tools?: SelectedTool[];
+}>;
+
+type PageCopy = {
+  global: { professionalTitle: PageTitle };
+  home: { heroTitle: PageTitle; heroDescription: PageRichText; contactDescription: string };
+  about: {
+    introduction: PageRichText;
+    howIWork: WorkStep[];
+    experience: { heading: string; entries: ExperienceEntry[] };
+    selectedTools: { groups: ToolGroup[] };
+    beyondTheStack: PageRichText;
+  };
+};
+
+export type PageCopySection = keyof PageCopy;
+
+function paragraphs(...content: (string | (string | [text: string, mark: 'strong' | 'em'])[])[]): PageRichText {
+  return content.map((paragraph, index) => ({
+    _type: 'block',
+    _key: `paragraph-${index}`,
+    style: 'normal',
+    children: (typeof paragraph === 'string' ? [paragraph] : paragraph).map((part, spanIndex) => ({
+      _type: 'span',
+      _key: `span-${spanIndex}`,
+      text: typeof part === 'string' ? part : part[0],
+      marks: typeof part === 'string' ? [] : [part[1]],
+    })),
+    markDefs: [],
+  }));
+}
+
+export const DEFAULT_PAGE_COPY: PageCopy = {
+  global: {
+    professionalTitle: { line1: `${professionalRole.title} · AI-native` },
+  },
+  home: {
+    heroTitle: { line1: 'Hi, I’m Daniele.' },
+    heroDescription: paragraphs(
+      'I help decide what a feature should do, how it should feel to use, and which details are worth getting right.',
+      'Frontend is my specialty. I work with coding agents to deliver features across the stack, guiding implementation, testing behavior, and iterating on UI/UX until the experience feels right.',
+    ),
+    contactDescription: 'Working on something interesting, or want to talk about a post you read here? Send me a message. I’d be glad to hear from you.',
+  },
+  about: {
+    introduction: paragraphs(
+      'I\'ve been building software since 2013, starting as a full-stack developer.',
+      [
+        'My deepest expertise is in ', ['frontend engineering', 'strong'], ' and ', ['AI-native software engineering', 'strong'],
+        '. I bring features from concept to release, with a focus on complex interfaces, architecture, and how the product feels to use.',
+      ],
+      'Coding agents are a central piece to how I deliver across the stack. I guide implementation from specs, review changes, and manually test behavior throughout development. I keep refining the UI/UX through each iteration, alongside the team\'s product and engineering decisions.',
+    ),
+    howIWork: aboutMeData.steps.map((step, index) => ({
+      _type: 'workStep',
+      _key: `step-${index}`,
+      title: step.title,
+      description: paragraphs(...step.paragraphs),
+    })),
+    experience: {
+      heading: 'Experience',
+      entries: aboutMeData.experience.map((entry, index) => ({
+        _type: 'experienceEntry',
+        _key: `experience-${index}`,
+        title: entry.role,
+        company: entry.company,
+        ...(entry.specialty ? { specialty: entry.specialty } : {}),
+        start: entry.start,
+        end: entry.end,
+        description: paragraphs(...(typeof entry.summary === 'string' ? [entry.summary] : entry.summary)),
+      })),
+    },
+    selectedTools: {
+      groups: aboutMeData.skills.map((group, index) => ({
+        _type: 'toolGroup',
+        _key: `tools-${index}`,
+        title: group.label,
+        tools: group.items.map((tool) => ({
+          _type: 'selectedTool',
+          _key: tool.icon,
+          name: tool.label,
+        })),
+      })),
+    },
+    beyondTheStack: paragraphs(
+      [
+        'I hold a Bachelor in Computer Engineering from the\u00a0', ['University of Rome "La Sapienza"', 'strong'],
+        ', but most of what shaped me came from shipping real products with real teams.',
+      ],
+      [
+        'My coding journey started when I was still a teenager, wandering school corridors in search of books of ',
+        ['Pascal', 'strong'], ' and ', ['BASIC', 'strong'], ', which sooner became of ', ['C++', 'strong'], ', ',
+        ['JavaScript', 'strong'], ' and ', ['CSS', 'strong'],
+        '. Reading about hacker news, experimenting with Linux and open source, writing software of every kind.',
+      ],
+      [
+        'In my free time I like to stay active, practicing sports like tennis, padél, trail running, swimming or calisthenics. I also like taking care of my plants, playing board games with friends, or eating some delicious food (',
+        ['Italian DNA, remember!', 'em'], ').',
+      ],
+      ['I\'m fluent in ', ['English', 'strong'], ', ', ['Spanish', 'strong'], ', and\u00a0', ['Italian', 'strong'], '.'],
+    ),
+  },
+};

@@ -37,7 +37,7 @@ describe('content webhook', () => {
     expect(revalidateTag).toHaveBeenCalledWith('blog-search-corpus', { expire: 0 });
   });
 
-  it('refreshes Home after the Homepage settings are published', async () => {
+  it('refreshes both Home copy and featured writing after Home is published', async () => {
     signedPayload({ _type: 'homepageSettings', operation: 'update' });
 
     const response = await POST(request());
@@ -45,7 +45,24 @@ describe('content webhook', () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ revalidated: ['/'] });
     expect(revalidatePath).toHaveBeenCalledExactlyOnceWith('/');
-    expect(revalidateTag).toHaveBeenCalledExactlyOnceWith('sanity-content', { expire: 0 });
+    expect(vi.mocked(revalidateTag).mock.calls).toEqual([
+      ['sanity-page-copy-home', { expire: 0 }],
+      ['sanity-content', { expire: 0 }],
+    ]);
+  });
+
+  it.each([
+    { type: 'globalPageCopy', operation: 'create', paths: ['/', '/about'], tag: 'sanity-page-copy-global' },
+    { type: 'aboutPageCopy', operation: 'delete', paths: ['/about'], tag: 'sanity-page-copy-about' },
+  ])('refreshes only affected pages for $type $operation', async ({ type, operation, paths, tag }) => {
+    signedPayload({ _type: type, operation });
+
+    const response = await POST(request());
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true, type, operation, revalidated: paths });
+    expect(vi.mocked(revalidatePath).mock.calls).toEqual(paths.map((path) => [path]));
+    expect(revalidateTag).toHaveBeenCalledExactlyOnceWith(tag, { expire: 0 });
   });
 
   it('also invalidates both article slugs after a rename', async () => {
@@ -57,18 +74,19 @@ describe('content webhook', () => {
     expect(revalidatePath).toHaveBeenCalledWith('/blog/old');
   });
 
-  it('rejects a signed unsupported payload without invalidating anything', async () => {
-    signedPayload({ _type: 'reaction' });
+  it.each(['reaction', 'constructor'])('rejects a signed unsupported %s payload', async (_type) => {
+    signedPayload({ _type });
 
     expect((await POST(request())).status).toBe(400);
     expect(revalidatePath).not.toHaveBeenCalled();
     expect(revalidateTag).not.toHaveBeenCalled();
   });
 
-  it('rejects invalid signatures', async () => {
-    signedPayload({ _type: 'post' }, false);
+  it.each(['post', 'globalPageCopy'])('rejects invalid signatures for %s payloads', async (_type) => {
+    signedPayload({ _type }, false);
 
     expect((await POST(request())).status).toBe(401);
+    expect(revalidatePath).not.toHaveBeenCalled();
     expect(revalidateTag).not.toHaveBeenCalled();
   });
 });

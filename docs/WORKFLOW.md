@@ -46,6 +46,7 @@ Run from the repository root; select checks by impact and report failures/unavai
 
 | Concern | Spec or contract |
 | --- | --- |
+| Published Global, Home, and About copy | `E2E_PAGE_COPY=true yarn test:e2e src/tests/e2e/page-copy.spec.ts`. Ordinary Home and About specs cover the built-in copy. |
 | Topics, drafts, publication split | `topics.spec.ts`; repeat with `E2E_PREVIEW_DRAFTS=true` |
 | Next-read recommendations | `related-posts.spec.ts`; repeat with `E2E_PREVIEW_DRAFTS=true`; metadata operation is `AllRelatedPosts` |
 | Image viewer | `article-image-viewer.spec.ts`; fixture-post-5 cover/landscape/portrait images, intercepted image responses |
@@ -73,11 +74,48 @@ Spec filenames above live under `src/tests/e2e/`. Timing/integration fixtures do
 - `predev`/`prebuild` generate `src/data/buildVersion.ts`; keep incidental changes out of unrelated diffs.
 - Preserve the Next.js-managed block in `AGENTS.md` verbatim; its generator checks exact content.
 
+## Publish page copy
+
+Open **Global**, **Home**, or **About** directly under **Content** in Sanity Studio. Each document publishes independently. Open **Blog → Posts** or **Blog → Topics** to edit blog content.
+
+| Document | Editable content |
+| --- | --- |
+| **Global** | Professional title above the Home and About introductions |
+| **Home** | Hero title and formatted description, featured article, and the Let’s keep in touch description |
+| **About** | Formatted introduction, How I work blocks, Experience heading and entries, Selected tools sections and tools, and formatted Beyond the stack text |
+
+Use the optional second line to choose where either title breaks. Formatted descriptions support paragraphs, bold, italics, and links. In About, arrange blocks, experience entries, tool sections, and tools in the order they should appear. Experience dates are text labels, so you can enter values such as `Jul 2026`, `2015`, or `Present`.
+
+For a tool, reuse a matching bundled icon, use **Find icon** to select a result from Simple Icons, or upload an SVG, PNG, or WebP. A tool can display its name alone. Removing every tool section hides Selected tools and its About shortcut.
+
+Studio starts new documents with the site’s existing copy. The Home form uses the existing Homepage document and keeps its featured article selection. The site uses its built-in copy for any fields the editor has yet to fill and keeps serving published copy while you edit drafts. After publishing, the webhook refreshes the affected pages on their next visit. Changes also flow through the hourly cache refresh.
+
+For rollout, deploy the site, update the [signed webhook](#configure-the-signed-sanity-revalidation-webhook), then deploy Studio. On a test dataset, confirm a saved draft leaves the public copy intact, publishing updates the expected pages without another site release, and the featured article can be selected and cleared from Home. Page copy reads use GROQ and require no GraphQL deploy.
+
 ## Publish the homepage featured article
 
-In Sanity Studio, open **Homepage → Featured article**, choose a published post, then click **Publish**. The featured card uses the article’s title, excerpt, cover, and image description. To hide it, clear the field and publish Homepage.
+In **Home → Featured writing**, choose a published post in **Featured article**, then publish Home. The featured card uses the article’s title, excerpt, cover, and image description. To hide it, clear the field and publish Home. Publishing refreshes the hero copy, contact description, and featured article together.
 
-When rolling this out, deploy the site and Studio, then add `homepageSettings` to the [signed Sanity revalidation webhook filter](STUDIO_TOPICS.md#separate-live-rollout). Publishing Homepage then refreshes the site on its next visit. The site also checks for changes on its hourly cache interval.
+## Configure the signed Sanity revalidation webhook
+
+Point the webhook to `/api/revalidate` and use the same signing secret as `SANITY_REVALIDATE_SECRET` on the site. Enable create, update, and delete events with draft and version triggers disabled. Use this GROQ filter for the supported document types.
+
+```groq
+_type in ["post", "topic", "tag", "homepageSettings", "globalPageCopy", "aboutPageCopy"]
+```
+
+Keep the projection that includes the prior article slug for updates and deletions.
+
+```groq
+{
+  "_type": coalesce(after()._type, before()._type),
+  "operation": delta::operation(),
+  "slug": coalesce(after().slug, before().slug),
+  "previousSlug": before().slug.current
+}
+```
+
+See the [route handler](../src/app/api/revalidate/route.ts) for the routes and cache tags affected by each document type.
 
 ## Release from GitHub
 
