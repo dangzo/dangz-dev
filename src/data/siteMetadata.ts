@@ -2,8 +2,12 @@ import type { Metadata } from 'next';
 
 const siteName = 'dangz.dev';
 const author = 'Daniele Gazzelloni';
-const title = `${author} · Senior Frontend Engineer · AI-native`;
-const description = 'Daniele Gazzelloni is a Senior Frontend Engineer practicing AI-native software engineering across the stack, with a focus on intuitive interfaces, UI/UX iteration, and engineering quality.';
+const professionalRole = {
+  title: 'Senior Software Engineer',
+  specialty: 'Frontend & Product Engineering · AI-native development',
+} as const;
+const title = `${author} · ${professionalRole.title} — ${professionalRole.specialty}`;
+const description = `${author} is a ${professionalRole.title} focused on frontend and product engineering, intuitive interfaces, and AI-native software engineering across the stack.`;
 const siteUrl = 'https://dangz.dev';
 
 const baseMetadata: Metadata = {
@@ -19,7 +23,8 @@ const baseMetadata: Metadata = {
   },
   description,
   keywords: [
-    'senior frontend engineer',
+    'senior software engineer',
+    'product engineering',
     'AI-native software engineering',
     'full-stack development',
     'coding agents',
@@ -82,6 +87,7 @@ const links = {
 
 export {
   author,
+  professionalRole,
   title,
   description,
   siteName,

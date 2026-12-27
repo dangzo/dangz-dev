@@ -7,7 +7,7 @@ test.describe('Home Page', () => {
 
   test('introduces Daniele and gives the Studio-selected article its own section', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1, name: /^Hi, I[’']m Daniele\.$/ })).toBeVisible();
-    await expect(page.getByText('Senior Frontend Engineer · AI-native', { exact: true })).toBeVisible();
+    await expect(page.getByText('Senior Software Engineer · AI-native', { exact: true })).toBeVisible();
     await expect(page.getByText(/work with coding agents to deliver features across the stack/i)).toBeVisible();
 
     const title = 'Fixture post 2';
@@ -30,17 +30,19 @@ test.describe('Home Page', () => {
   });
 
   test('uses the public role in browser and social previews', async ({ page }) => {
-    const title = 'Daniele Gazzelloni · Senior Frontend Engineer · AI-native';
+    const title = 'Daniele Gazzelloni · Senior Software Engineer — Frontend & Product Engineering · AI-native development';
 
     await expect(page).toHaveTitle(title);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', title);
 
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    if (!description?.includes('Senior Frontend Engineer')) {
+    if (!description) {
       throw new Error('Expected a homepage description for search and social previews.');
     }
 
+    expect(description).toContain('Senior Software Engineer');
+    expect(description).toContain('frontend and product engineering');
     expect(description).toContain('AI-native software engineering');
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description);
     await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', description);
