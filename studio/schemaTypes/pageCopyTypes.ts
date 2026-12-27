@@ -69,12 +69,15 @@ const toolGroup = defineArrayMember({
 
 const globalPageCopy = defineType({
   name: PAGE_COPY_DOCUMENTS.global.type,
-  title: 'Global',
+  title: 'General',
   type: 'document',
   initialValue: DEFAULT_PAGE_COPY.global,
   fields: [
     titleLines('professionalTitle', 'Professional title'),
   ],
+  preview: {
+    prepare: () => ({ title: 'General' }),
+  },
 });
 
 const aboutPageCopy = defineType({
@@ -122,6 +125,9 @@ const aboutPageCopy = defineType({
     }),
     formattedDescription('beyondTheStack', 'Beyond the stack text', 'beyond'),
   ],
+  preview: {
+    prepare: () => ({ title: 'About' }),
+  },
 });
 
 export const pageCopyTypes = [globalPageCopy, aboutPageCopy];

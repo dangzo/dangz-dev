@@ -21,6 +21,14 @@ test.describe('Published page copy', () => {
     await expectTitleLines(page.getByRole('heading', { level: 1, name: /Build software/ }), ['Build software', 'for real people']);
     await expect(page.locator('strong').getByText('Build thoughtful interfaces.', { exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Read the portfolio notes' })).toHaveAttribute('href', 'https://example.com/portfolio');
+
+    const heroParagraphs = page.locator('p').filter({ hasText: /Build thoughtful interfaces\.|Read the portfolio notes/ });
+    await expect(heroParagraphs).toHaveCount(2);
+    const paragraphGap = await heroParagraphs.evaluateAll(([first, second]) => (
+      second.getBoundingClientRect().top - first.getBoundingClientRect().bottom
+    ));
+    expect(paragraphGap).toBeCloseTo(16, 0);
+
     await expect(page.getByText('Get in touch about a frontend project.')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Fixture post 2', exact: true })).toBeVisible();
 

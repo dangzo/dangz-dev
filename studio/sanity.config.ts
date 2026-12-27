@@ -1,5 +1,6 @@
 import { defineConfig } from 'sanity';
-import { structureTool } from 'sanity/structure';
+import { defineLocaleResourceBundle } from 'sanity/i18n';
+import { structureLocaleNamespace, structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemaTypes';
 import { codeInput } from '@sanity/code-input';
@@ -21,6 +22,23 @@ export default defineConfig({
 
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || '',
   dataset: process.env.SANITY_STUDIO_DATASET || '',
+
+  i18n: {
+    bundles: [
+      defineLocaleResourceBundle({
+        locale: 'en-US',
+        namespace: structureLocaleNamespace,
+        resources: {
+          'page-copy-title.General': 'General',
+          'page-copy-title.Home': 'Home',
+          'page-copy-title.About': 'About',
+          // Keep the standard creation title for other document types.
+          'panes.document-header-title.new.text': '$t(structure:page-copy-title.{{schemaType}}, {"defaultValue": "New {{schemaType}}"})',
+          'browser-document-title.new-document': '$t(structure:page-copy-title.{{schemaType}}, {"defaultValue": "New {{schemaType}}"})',
+        },
+      }),
+    ],
+  },
 
   document: {
     singletons: pageCopySingletons,

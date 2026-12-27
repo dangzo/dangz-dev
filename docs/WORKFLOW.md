@@ -46,7 +46,7 @@ Run from the repository root; select checks by impact and report failures/unavai
 
 | Concern | Spec or contract |
 | --- | --- |
-| Published Global, Home, and About copy | `E2E_PAGE_COPY=true yarn test:e2e src/tests/e2e/page-copy.spec.ts`. Ordinary Home and About specs cover the built-in copy. |
+| Published General, Home, and About copy | `E2E_PAGE_COPY=true yarn test:e2e src/tests/e2e/page-copy.spec.ts`. Ordinary Home and About specs cover the built-in copy. |
 | Topics, drafts, publication split | `topics.spec.ts`; repeat with `E2E_PREVIEW_DRAFTS=true` |
 | Next-read recommendations | `related-posts.spec.ts`; repeat with `E2E_PREVIEW_DRAFTS=true`; metadata operation is `AllRelatedPosts` |
 | Image viewer | `article-image-viewer.spec.ts`; fixture-post-5 cover/landscape/portrait images, intercepted image responses |
@@ -76,11 +76,11 @@ Spec filenames above live under `src/tests/e2e/`. Timing/integration fixtures do
 
 ## Publish page copy
 
-Open **Global**, **Home**, or **About** directly under **Content** in Sanity Studio. Each document publishes independently. Open **Blog → Posts** or **Blog → Topics** to edit blog content.
+Open **General**, **Home**, or **About** directly under **Content** in Sanity Studio. Each document publishes independently. Open **Blog → Posts** or **Blog → Topics** to edit blog content.
 
 | Document | Editable content |
 | --- | --- |
-| **Global** | Professional title above the Home and About introductions |
+| **General** | Professional title above the Home and About introductions |
 | **Home** | Hero title and formatted description, featured article, and the Let’s keep in touch description |
 | **About** | Formatted introduction, How I work blocks, Experience heading and entries, Selected tools sections and tools, and formatted Beyond the stack text |
 
@@ -88,7 +88,7 @@ Use the optional second line to choose where either title breaks. Formatted desc
 
 For a tool, reuse a matching bundled icon, use **Find icon** to select a result from Simple Icons, or upload an SVG, PNG, or WebP. A tool can display its name alone. Removing every tool section hides Selected tools and its About shortcut.
 
-Studio starts new documents with the site’s existing copy. The Home form uses the existing Homepage document and keeps its featured article selection. The site uses its built-in copy for any fields the editor has yet to fill and keeps serving published copy while you edit drafts. After publishing, the webhook refreshes the affected pages on their next visit. Changes also flow through the hourly cache refresh.
+Studio starts new documents with the site’s existing copy. The Home form uses the existing Homepage document and keeps its featured article selection. Existing documents can show empty hero fields because Studio applies the defaults only at document creation. The site uses its built-in copy for any fields the editor has yet to fill and keeps serving published copy while you edit drafts. After publishing, the webhook refreshes the affected pages on their next visit. Changes also flow through the hourly cache refresh.
 
 For rollout, deploy the site, update the [signed webhook](#configure-the-signed-sanity-revalidation-webhook), then deploy Studio. On a test dataset, confirm a saved draft leaves the public copy intact, publishing updates the expected pages without another site release, and the featured article can be selected and cleared from Home. Page copy reads use GROQ and require no GraphQL deploy.
 
