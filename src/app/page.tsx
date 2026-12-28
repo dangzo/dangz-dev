@@ -23,7 +23,7 @@ export default async function HomePage() {
   const [global, copy] = await Promise.all([getGlobalPageCopy(), getHomePageCopy()]);
 
   return (
-    <article className="mx-auto max-w-6xl pb-8">
+    <article className="pb-8">
       <div className="grid gap-8 pt-8 md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-20">
         <div className="max-w-3xl">
           <ProfessionalTitle className="mb-5" title={global.professionalTitle} />
@@ -59,7 +59,7 @@ export default async function HomePage() {
         <div className="flex flex-wrap gap-3"><Suspense fallback={<TopTagsSkeleton />}><TopTags /></Suspense></div>
       </section>
 
-      <section className="mt-10 flex flex-col justify-between gap-5 rounded-2xl bg-background-secondary-light p-6 dark:bg-background-secondary-dark sm:flex-row sm:items-center md:p-8">
+      <section className="mt-10 flex flex-col justify-between gap-5 rounded-2xl bg-background-secondary-light p-6 shadow-card dark:shadow-none dark:bg-background-secondary-dark sm:flex-row sm:items-center md:p-8">
         <div>
           <h2 className="font-heading text-2xl font-semibold">Let’s keep in touch</h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-secondary-light dark:text-secondary-dark">{copy.contactDescription}</p>

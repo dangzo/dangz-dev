@@ -34,6 +34,7 @@ const publishedCopy: typeof DEFAULT_PAGE_COPY = {
       { _type: 'workStep', _key: 'publish', title: 'Publish and revisit', description: paragraph('Write down what changed.') },
       { _type: 'workStep', _key: 'learn', title: 'Learn from feedback', description: paragraph('Listen to readers.') },
     ],
+    workingWithOthers: paragraph('I make time to pair with teammates.', 'em'),
     experience: {
       heading: 'Career history',
       entries: [
@@ -58,19 +59,21 @@ const publishedCopy: typeof DEFAULT_PAGE_COPY = {
         },
       ],
     },
-    selectedTools: {
-      groups: [
+    engineeringExpertise: {
+      domains: [
         {
-          _type: 'toolGroup',
+          _type: 'expertiseDomain',
           _key: 'design',
           title: 'Design',
-          tools: [{ _type: 'selectedTool', _key: 'custom', name: 'Sketchbook', iconUrl: E2E_CUSTOM_TOOL_ICON }],
+          description: 'Prototype interactions with readers.',
+          technologies: [{ _type: 'selectedTool', _key: 'custom', name: 'Sketchbook', iconUrl: E2E_CUSTOM_TOOL_ICON }],
         },
         {
-          _type: 'toolGroup',
+          _type: 'expertiseDomain',
           _key: 'engineering',
           title: 'Engineering',
-          tools: [
+          description: 'Build and maintain a shared interface library.',
+          technologies: [
             { _type: 'selectedTool', _key: 'react', name: 'React' },
             { _type: 'selectedTool', _key: 'none', name: 'Internal Toolkit' },
           ],

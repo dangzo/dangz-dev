@@ -49,18 +49,19 @@ export type ExperienceEntry = Readonly<{
   description: PageRichText;
 }>;
 
-export type SelectedTool = Readonly<{
+export type ExpertiseTechnology = Readonly<{
   _type: 'selectedTool';
   _key: string;
   name: string;
   iconUrl?: string;
 }>;
 
-export type ToolGroup = Readonly<{
-  _type: 'toolGroup';
+export type ExpertiseDomain = Readonly<{
+  _type: 'expertiseDomain';
   _key: string;
   title: string;
-  tools?: SelectedTool[];
+  description: string;
+  technologies?: ExpertiseTechnology[];
 }>;
 
 type PageCopy = {
@@ -69,8 +70,9 @@ type PageCopy = {
   about: {
     introduction: PageRichText;
     howIWork: WorkStep[];
+    workingWithOthers: PageRichText;
     experience: { heading: string; entries: ExperienceEntry[] };
-    selectedTools: { groups: ToolGroup[] };
+    engineeringExpertise: { domains: ExpertiseDomain[] };
     beyondTheStack: PageRichText;
   };
 };
@@ -119,6 +121,12 @@ export const DEFAULT_PAGE_COPY: PageCopy = {
       title: step.title,
       description: paragraphs(...step.paragraphs),
     })),
+    workingWithOthers: paragraphs(
+      'I’ve worked across teams, as part of feature teams, in pairs, and on projects I took from start to finish on my own. When I commit to a deadline, I keep people up to date and raise problems early while there’s still time to act.',
+      'I pay attention to how a change fits the rest of the product, from how an interaction feels to whether the code follows the team’s conventions. When a bug comes up, I’m usually one of the first to jump in for a fix.',
+      'I adapt quickly when I join a new team or project. I can quickly understand a product, its codebase, and the team\'s conventions. I can also help others get up to speed, and I enjoy mentoring teammates and helping however I can.',
+      'People around me usually appreciate I always make time to help, review their work, and propose ideas to improve. I never impose my opinion, and I\'m usually there to listen when someone sees things differently.',
+    ),
     experience: {
       heading: 'Experience',
       entries: aboutMeData.experience.map((entry, index) => ({
@@ -132,15 +140,16 @@ export const DEFAULT_PAGE_COPY: PageCopy = {
         description: paragraphs(...(typeof entry.summary === 'string' ? [entry.summary] : entry.summary)),
       })),
     },
-    selectedTools: {
-      groups: aboutMeData.skills.map((group, index) => ({
-        _type: 'toolGroup',
-        _key: `tools-${index}`,
-        title: group.label,
-        tools: group.items.map((tool) => ({
+    engineeringExpertise: {
+      domains: aboutMeData.expertise.map(({ key, title, description, technologies }) => ({
+        _type: 'expertiseDomain',
+        _key: key,
+        title,
+        description,
+        technologies: technologies.map((name) => ({
           _type: 'selectedTool',
-          _key: tool.icon,
-          name: tool.label,
+          _key: name.toLowerCase().replace(/[^a-z0-9]/g, '-'),
+          name,
         })),
       })),
     },

@@ -54,17 +54,24 @@ describe('published page copy', () => {
     );
   });
 
-  it('fills only missing or empty About fields and honors removal of all tools', async () => {
+  it('fills missing About fields and uses the new expertise for legacy documents', async () => {
     fetchPublished.mockResolvedValue({
       introduction: [],
       experience: { heading: 'Career history' },
-      selectedTools: { groups: null },
+      selectedTools: { groups: [{ title: 'Legacy inventory' }] },
     });
 
     await expect(getAboutPageCopy()).resolves.toEqual({
       ...DEFAULT_PAGE_COPY.about,
       experience: { ...DEFAULT_PAGE_COPY.about.experience, heading: 'Career history' },
-      selectedTools: { groups: [] },
+    });
+  });
+
+  it('honors removal of all expertise domains from a published section', async () => {
+    fetchPublished.mockResolvedValue({ engineeringExpertise: { domains: null } });
+
+    await expect(getAboutPageCopy()).resolves.toMatchObject({
+      engineeringExpertise: { domains: [] },
     });
   });
 

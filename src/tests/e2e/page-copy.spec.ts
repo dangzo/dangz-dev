@@ -53,6 +53,14 @@ test.describe('Published page copy', () => {
     ]);
     await expect(workflow.locator('em')).toHaveText('Watch for confusion.');
 
+    const teamwork = page.getByRole('region', { name: 'Teamwork & Ownership' });
+    await expect(teamwork.locator('em')).toHaveText('I make time to pair with teammates.');
+
+    const menuToggle = page.getByText('On this page', { exact: true });
+    if (await menuToggle.isVisible()) {
+      await menuToggle.click();
+    }
+
     const shortcuts = page.getByRole('navigation', { name: 'About sections' });
     await shortcuts.getByRole('link', { name: 'Career history' }).click();
     await expect(page).toHaveURL(/#journey$/);
@@ -60,23 +68,29 @@ test.describe('Published page copy', () => {
     const experience = page.locator('#journey');
     await expect(experience.getByRole('heading', { level: 2, name: 'Career history' })).toBeVisible();
     await expect(experience.getByRole('heading', { level: 3 })).toHaveText([
-      /Interface Engineer.*Northstar/, /Platform Engineer.*Ridge/,
+      'Interface Engineer', 'Platform Engineer',
     ]);
+    await expect(experience.getByText('Northstar', { exact: true })).toBeVisible();
+    await expect(experience.getByText('Ridge', { exact: true })).toBeVisible();
     await expect(experience.getByText(/Late 2026\s*[-–—]\s*Present/i)).toBeVisible();
     await expect(experience.getByText('Interaction design')).toBeVisible();
+    await expect(experience.getByText('Earlier roles', { exact: true })).toHaveCount(0);
     await expect(experience.locator('strong')).toHaveText('Built an interface library.');
 
-    const tools = page.locator('#tools');
-    await expect(tools.getByRole('heading', { level: 3 })).toHaveText(['Design', 'Engineering']);
-    const sketchbook = tools.getByRole('listitem').filter({ has: page.getByText('Sketchbook', { exact: true }) }).last();
+    const expertise = page.getByRole('region', { name: 'Engineering expertise' });
+    await expect(expertise.getByRole('heading', { level: 3 })).toHaveText(['Design', 'Engineering']);
+    await expect(expertise.getByRole('paragraph')).toHaveText([
+      'Prototype interactions with readers.', 'Build and maintain a shared interface library.',
+    ]);
+    const sketchbook = expertise.getByRole('listitem').filter({ has: page.getByText('Sketchbook', { exact: true }) }).last();
     const customIcon = sketchbook.locator('img');
     await customIcon.scrollIntoViewIfNeeded();
     await expect(customIcon).toHaveAttribute('src', E2E_CUSTOM_TOOL_ICON);
     await expect.poll(() => customIcon.evaluate((image) => image instanceof HTMLImageElement && image.naturalWidth)).toBe(48);
 
-    const reactTool = tools.getByRole('listitem').filter({ has: page.getByText('React', { exact: true }) }).last();
+    const reactTool = expertise.getByRole('listitem').filter({ has: page.getByText('React', { exact: true }) }).last();
     await expect(reactTool.locator('img')).toHaveAttribute('src', '/icons/react.svg');
-    const internalTool = tools.getByRole('listitem').filter({ has: page.getByText('Internal Toolkit', { exact: true }) }).last();
+    const internalTool = expertise.getByRole('listitem').filter({ has: page.getByText('Internal Toolkit', { exact: true }) }).last();
     await expect(internalTool).toBeVisible();
     await expect(internalTool.locator('img')).toHaveCount(0);
 

@@ -1,42 +1,41 @@
 import { professionalRole } from '../../../data/siteMetadata';
 
-const skills = [
+const expertise = [
   {
-    label: 'Product & UI',
-    items: [
-      { icon: 'typescript', label: 'TypeScript' },
-      { icon: 'vue', label: 'Vue' },
-      { icon: 'nuxtjs', label: 'Nuxt' },
-      { icon: 'react', label: 'React' },
-      { icon: 'nextjs', label: 'Next.js' },
-      { icon: 'tailwindcss', label: 'Tailwind CSS' },
-      { icon: 'figma', label: 'Figma' },
-    ],
+    key: 'agentic-engineering',
+    title: 'Agentic engineering',
+    description: 'I give coding agents clear specs and relevant codebase context, split independent work across parallel sessions, and review how the changes fit together. I refine the workflow where handoffs or reviews slow it down.',
+    technologies: ['Claude Code', 'Codex', 'MCP'],
   },
   {
-    label: 'Across the stack',
-    items: [
-      { icon: 'nodejs', label: 'Node.js' },
-      { icon: 'graphql', label: 'GraphQL' },
-      { icon: 'swagger', label: 'REST, OpenAPI' },
-      { icon: 'docker', label: 'Docker' },
-    ],
+    key: 'frontend-architecture',
+    title: 'Frontend architecture',
+    description: 'I build frontend systems that can grow with the product. I define component boundaries, decide where state and data should live, and choose type-safe interfaces and rendering strategies that fit the feature.',
+    technologies: ['TypeScript', 'Vue', 'Nuxt', 'React', 'Next.js', 'TanStack Query'],
   },
   {
-    label: 'Quality',
-    items: [
-      { icon: 'vitest', label: 'Vitest' },
-      { icon: 'playwright', label: 'Playwright' },
-      { icon: 'testing-library', label: 'Testing Library' },
-      { icon: 'sentry', label: 'Sentry' },
-    ],
+    key: 'product-ui-ux',
+    title: 'Product & UI/UX',
+    description: 'I own features from interaction design through release. I build accessible, complex interfaces, from dashboards to data-heavy tables, around reusable components and refine the experience as the feature takes shape.',
+    technologies: ['Figma', 'Storybook', 'Tailwind CSS'],
   },
   {
-    label: 'Coding agents',
-    items: [
-      { icon: 'claude-code', label: 'Claude Code' },
-      { icon: 'codex', label: 'Codex' },
-    ],
+    key: 'full-stack-integrations',
+    title: 'Full-stack & integrations',
+    description: 'I deliver features across the UI and backend, design API contracts, and integrate services. When a feature needs live updates, I connect them to the interface.',
+    technologies: ['Node.js', 'GraphQL', 'OpenAPI', 'PostgreSQL', 'WebSocket'],
+  },
+  {
+    key: 'quality-performance',
+    title: 'Quality & performance',
+    description: 'I combine code review, automated testing, and hands-on validation to catch regressions. I measure web performance and use application monitoring to understand what happens in production.',
+    technologies: ['Vitest', 'Playwright', 'Lighthouse', 'Sentry'],
+  },
+  {
+    key: 'engineering-productivity',
+    title: 'Engineering productivity',
+    description: 'I improve the day-to-day developer experience by automating repeatable work, tuning CI/CD, and addressing technical debt that makes changes harder to ship.',
+    technologies: ['GitHub Actions', 'Docker', 'Vite'],
   },
 ] as const;
 
@@ -52,12 +51,11 @@ type ExperienceEntry = Readonly<{
 const experience: readonly ExperienceEntry[] = [
   {
     role: professionalRole.title,
-    specialty: professionalRole.specialty,
     company: 'Cycloid',
     start: 'Jul 2026',
     end: 'present',
     summary: [
-      'I rejoined Cycloid to support its existing product and help build its next-generation platform. My role here involved product decisions, UI/UX, and full-stack feature delivery.',
+      'I rejoined Cycloid to support its existing product and help build its next-generation platform. My role here involves product decisions, UI/UX, and full-stack feature delivery.',
       'I help define specs, engineer harness and context, and build reusable skills and guardrails. I coordinate parallel development, review implementations, test functionality and usability, and improve engineering processes and CI/CD performance.',
       'We work with Vue 3, Nuxt 4, TypeScript and Node.js in an AI-native environment, using Claude Code and Codex daily.',
     ],
@@ -102,7 +100,7 @@ const experience: readonly ExperienceEntry[] = [
   },
   {
     role: 'Earlier Roles',
-    company: '(condensed)',
+    company: 'Freelance',
     start: '2013',
     end: '2015',
     summary: 'Freelancing sharpened my adaptability. I worked with different industries and stacks, delivering React frontends, full-stack features on Node.js, and custom WordPress work. I also developed a Microsoft PC game using TypeScript, C# and Unity 3D.',
@@ -136,7 +134,7 @@ const steps = [
 
 const aboutMeData = {
   steps,
-  skills,
+  expertise,
   experience,
 };
 

@@ -24,7 +24,7 @@ For definition changes, check frontmatter, YAML/TOML, links/symlinks, and `git d
 
 - Use Node/Yarn from root `package.json`; install both workspaces with `yarn install --frozen-lockfile` and keep the single lockfile.
 - Upgrade `sanity` and `@sanity/vision` together in the root and Studio manifests. With different Sanity versions, Yarn Classic can resolve Studio plugin peers against the root version and produce incompatible plugin types.
-- Run the site with `yarn dev`, Studio with `yarn workspace studio dev`. Configure root `.env` and `studio/.env`; read Studio variable names from config/CLI files. Keep `SANITY_API_READ_ONLY_TOKEN` (preview), `SANITY_API_WRITE_TOKEN` (reactions), and `SANITY_REVALIDATE_SECRET` (webhook) server-side.
+- Run the site with `yarn dev`, Studio with `yarn workspace studio dev`. Configure root `.env` and `studio/.env`; read Studio variable names from config/CLI files. Keep `SANITY_API_READ_ONLY_TOKEN` (preview), `SANITY_API_WRITE_TOKEN` (reactions), and `SANITY_REVALIDATE_SECRET` (webhook) server-side. Set `SANITY_TOPIC_MODEL=primary` to read topics from Sanity; without it, newer posts show no topic. See [BLOG_TOPICS](BLOG_TOPICS.md).
 - `LOCAL_EDITORIAL_PREVIEW=true yarn dev` overrides known Home/listing summaries from `src/data/blogTopics.ts` in development only. Omit it to compare CMS excerpts. Remove the helper only after migrated CMS excerpts are verified; production and search continue using CMS copy.
 
 ## Validate the affected behavior
@@ -82,11 +82,11 @@ Open **General**, **Home**, or **About** directly under **Content** in Sanity St
 | --- | --- |
 | **General** | Professional title above the Home and About introductions |
 | **Home** | Hero title and formatted description, featured article, and the Let’s keep in touch description |
-| **About** | Formatted introduction, How I work blocks, Experience heading and entries, Selected tools sections and tools, and formatted Beyond the stack text |
+| **About** | Formatted introduction, How I work blocks, formatted Teamwork & Ownership text, Experience heading and entries, Engineering expertise domains, descriptions, and technologies, and formatted Beyond the stack text |
 
-Use the optional second line to choose where either title breaks. Formatted descriptions support paragraphs, bold, italics, and links. In About, arrange blocks, experience entries, tool sections, and tools in the order they should appear. Experience dates are text labels, so you can enter values such as `Jul 2026`, `2015`, or `Present`.
+Use the optional second line to choose where either title breaks. Formatted descriptions support paragraphs, bold, italics, and links. In About, arrange blocks, experience entries, expertise domains, and technologies in the order they should appear. The first four experience entries appear by default, and any remaining entries are available under **Earlier roles**. Experience dates are text labels, so you can enter values such as `Jul 2026`, `2015`, or `Present`.
 
-For a tool, reuse a matching bundled icon, use **Find icon** to select a result from Simple Icons, or upload an SVG, PNG, or WebP. A tool can display its name alone. Removing every tool section hides Selected tools and its About shortcut.
+Each expertise domain has a title and short description. Technologies are optional and can display their names alone, use matching bundled icons, or show images added through **Find icon** or an SVG, PNG, or WebP upload. The site shows every icon in greyscale and inverts it in dark mode, so single-colour logos with a transparent background work best. Existing About documents use the six built-in domains until you publish **Engineering expertise**. An empty published expertise section hides the section and its About shortcut. Legacy Selected tools data is retained for recovery.
 
 Studio starts new documents with the site’s existing copy. The Home form uses the existing Homepage document and keeps its featured article selection. Existing documents can show empty hero fields because Studio applies the defaults only at document creation. The site uses its built-in copy for any fields the editor has yet to fill and keeps serving published copy while you edit drafts. After publishing, the webhook refreshes the affected pages on their next visit. Changes also flow through the hourly cache refresh.
 

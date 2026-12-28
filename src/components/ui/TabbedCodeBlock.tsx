@@ -49,8 +49,8 @@ export default function TabbedCodeBlock({ variants }: Readonly<{
   }
 
   return (
-    <div className="not-prose mb-8 min-w-0 overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800" data-code-group="">
-      <div role="tablist" aria-label="Code variants" className="flex max-w-full overflow-x-auto border-b border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900">
+    <div className="not-prose mb-8 min-w-0 overflow-hidden rounded-lg border border-border-light dark:border-gray-800" data-code-group="">
+      <div role="tablist" aria-label="Code variants" className="flex max-w-full overflow-x-auto border-b border-border-light bg-background-secondary-light dark:border-gray-800 dark:bg-gray-900">
         {variants.map((variant, index) => (
           <button
             key={variant.key}
@@ -63,7 +63,7 @@ export default function TabbedCodeBlock({ variants }: Readonly<{
             tabIndex={selectedIndex === index ? 0 : -1}
             onClick={() => setActiveIndex(index)}
             onKeyDown={(event) => handleKeyDown(event, index)}
-            className={`shrink-0 cursor-pointer border-b-2 px-3 py-1.5 text-xs leading-4 font-medium transition-colors first:ml-auto focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 ${selectedIndex === index ? 'border-primary-500 text-gray-900 dark:text-gray-100' : 'border-transparent text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100'}`}
+            className={`shrink-0 cursor-pointer border-b-2 px-3 py-1.5 text-xs leading-4 font-medium transition-colors first:ml-auto focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 ${selectedIndex === index ? 'border-primary-500 text-gray-900 dark:text-gray-100' : 'border-transparent text-secondary-light hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100'}`}
           >
             {variants.length === 1 ? variant.value.language || 'plaintext' : variant.label}
           </button>

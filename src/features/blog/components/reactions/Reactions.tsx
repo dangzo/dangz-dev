@@ -76,7 +76,7 @@ const Reactions = ({ postId }: Readonly<ReactionsProps>) => {
               <span className="text-xs text-secondary-light dark:text-secondary-dark text-center leading-tight">
                 {reaction.name}
               </span>
-              <span className="text-[11px] text-secondary-light/80 dark:text-secondary-dark/80 text-center leading-tight tabular-nums">
+              <span className="text-[11px] text-secondary-light dark:text-secondary-dark/80 text-center leading-tight tabular-nums">
                 {count}
               </span>
             </div>

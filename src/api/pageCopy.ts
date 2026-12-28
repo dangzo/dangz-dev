@@ -4,10 +4,10 @@ import {
   DEFAULT_PAGE_COPY,
   PAGE_COPY_DOCUMENTS,
   type ExperienceEntry,
+  type ExpertiseDomain,
   type PageCopySection,
   type PageRichText,
   type PageTitle,
-  type ToolGroup,
 } from '@/data/pageCopy';
 
 const publishedClient = sanityClient.withConfig({
@@ -22,12 +22,13 @@ const projections = {
   about: `{
     introduction,
     howIWork,
+    workingWithOthers,
     experience,
     beyondTheStack,
-    selectedTools {
-      groups[] {
+    engineeringExpertise {
+      domains[] {
         ...,
-        tools[] { ..., "iconUrl": icon.asset->url }
+        technologies[] { ..., "iconUrl": icon.asset->url }
       }
     }
   }`,
@@ -36,9 +37,9 @@ const projections = {
 type PublishedPageCopy = {
   global: { professionalTitle?: Partial<PageTitle> };
   home: { heroTitle?: Partial<PageTitle>; heroDescription?: PageRichText; contactDescription?: string };
-  about: Omit<Partial<typeof DEFAULT_PAGE_COPY.about>, 'experience' | 'selectedTools'> & {
+  about: Omit<Partial<typeof DEFAULT_PAGE_COPY.about>, 'experience' | 'engineeringExpertise'> & {
     experience?: { heading?: string; entries?: ExperienceEntry[] };
-    selectedTools?: { groups?: ToolGroup[] };
+    engineeringExpertise?: { domains?: ExpertiseDomain[] | null } | null;
   };
 };
 
@@ -109,13 +110,14 @@ export const getAboutPageCopy = cache(async () => {
   return {
     introduction: descriptionOr(copy?.introduction, defaults.introduction),
     howIWork: copy?.howIWork ?? defaults.howIWork,
+    workingWithOthers: descriptionOr(copy?.workingWithOthers, defaults.workingWithOthers),
     experience: {
       heading: copy?.experience?.heading?.trim() || defaults.experience.heading,
       entries: copy?.experience?.entries ?? defaults.experience.entries,
     },
-    selectedTools: {
-      groups: copy?.selectedTools ? (copy.selectedTools.groups ?? []) : defaults.selectedTools.groups,
-    },
+    engineeringExpertise: copy?.engineeringExpertise
+      ? { domains: copy.engineeringExpertise.domains ?? [] }
+      : defaults.engineeringExpertise,
     beyondTheStack: descriptionOr(copy?.beyondTheStack, defaults.beyondTheStack),
   };
 });

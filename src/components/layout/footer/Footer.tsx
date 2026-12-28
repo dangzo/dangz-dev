@@ -7,7 +7,7 @@ export default async function Footer() {
     <footer>
       <div className="mt-14 pt-14 border-t sm:border-0 mb-4 sm:mb-0 flex flex-col items-center">
         <SocialIcons />
-        <div className="mb-2 flex space-x-2 text-sm text-gray-500 dark:text-gray-400">
+        <div className="mb-2 flex space-x-2 text-sm text-secondary-light dark:text-gray-400">
           <div>{`© ${new Date().getFullYear()}`}</div>
           <div>&bull;</div>
           <div>{author}</div>
