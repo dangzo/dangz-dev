@@ -124,7 +124,7 @@ export const DEFAULT_PAGE_COPY: PageCopy = {
     workingWithOthers: paragraphs(
       'I’ve worked across teams, as part of feature teams, in pairs, and on projects I took from start to finish on my own. When I commit to a deadline, I keep people up to date and raise problems early while there’s still time to act.',
       'I pay attention to how a change fits the rest of the product, from how an interaction feels to whether the code follows the team’s conventions. When a bug comes up, I’m usually one of the first to jump in for a fix.',
-      'I\'m used to hit the floor running when entering a new team or project. I can quickly understand a product, its codebase, and the team\'s conventions. I can also help others get up to speed, and I enjoy mentoring teammates and help however I can.',
+      'I adapt quickly when I join a new team or project. I can quickly understand a product, its codebase, and the team\'s conventions. I can also help others get up to speed, and I enjoy mentoring teammates and helping however I can.',
       'People around me usually appreciate I always make time to help, review their work, and propose ideas to improve. I never impose my opinion, and I\'m usually there to listen when someone sees things differently.',
     ),
     experience: {
