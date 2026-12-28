@@ -71,7 +71,7 @@ function TopicNavigationContent({ activeSlug, topics, totalPostCount }: TopicNav
                   className={clsx(
                     'block rounded-lg border px-3 py-2 text-sm transition-colors',
                     isActive
-                      ? 'border-primary-500 bg-primary-50/50 font-semibold text-accent-light dark:bg-primary-950/30 dark:text-accent-dark'
+                      ? 'border-primary-500 bg-primary-50 font-semibold text-accent-light dark:bg-primary-950/30 dark:text-accent-dark'
                       : 'border-border-light text-secondary-light hover:border-primary-500 hover:text-accent-light dark:border-border-dark dark:text-secondary-dark dark:hover:text-accent-dark',
                   )}
                 >

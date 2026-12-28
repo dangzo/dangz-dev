@@ -21,10 +21,10 @@ const inactiveClasses =
   'border-transparent text-secondary-light hover:border-primary-300/60 hover:text-main-light dark:text-secondary-dark dark:hover:border-primary-600/60 dark:hover:text-main-dark';
 
 const activeAlwaysClasses =
-  'border-primary-500 bg-primary-50/50 font-semibold text-primary-600 dark:bg-primary-950/30 dark:text-primary-400';
+  'border-primary-500 bg-primary-50 font-semibold text-accent-light dark:bg-primary-950/30 dark:text-primary-400';
 
 const activeDesktopClasses =
-  'border-transparent text-secondary-light dark:text-secondary-dark md:border-primary-500 md:bg-primary-50/50 md:font-semibold md:text-primary-600 md:dark:bg-primary-950/30 md:dark:text-primary-400';
+  'border-transparent text-secondary-light dark:text-secondary-dark md:border-primary-500 md:bg-primary-50 md:font-semibold md:text-accent-light md:dark:bg-primary-950/30 md:dark:text-primary-400';
 
 function sidebarNavItemClasses({
   isActive = false,

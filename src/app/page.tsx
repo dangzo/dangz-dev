@@ -59,7 +59,7 @@ export default async function HomePage() {
         <div className="flex flex-wrap gap-3"><Suspense fallback={<TopTagsSkeleton />}><TopTags /></Suspense></div>
       </section>
 
-      <section className="mt-10 flex flex-col justify-between gap-5 rounded-2xl bg-background-secondary-light p-6 dark:bg-background-secondary-dark sm:flex-row sm:items-center md:p-8">
+      <section className="mt-10 flex flex-col justify-between gap-5 rounded-2xl bg-background-secondary-light p-6 shadow-card dark:shadow-none dark:bg-background-secondary-dark sm:flex-row sm:items-center md:p-8">
         <div>
           <h2 className="font-heading text-2xl font-semibold">Let’s keep in touch</h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-secondary-light dark:text-secondary-dark">{copy.contactDescription}</p>

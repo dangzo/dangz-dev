@@ -181,7 +181,7 @@ const SearchModal = ({
                           : null}
                         {result.primaryTopic
                           ? (
-                            <p className="mt-2 text-xs text-primary-500 dark:text-primary-400">
+                            <p className="mt-2 text-xs text-accent-light dark:text-primary-400">
                               <HighlightText text={result.primaryTopic.displayName} query={query} />
                             </p>
                           )

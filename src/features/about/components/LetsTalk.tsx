@@ -7,7 +7,7 @@ function LetsTalk() {
     <div
       className="
         text-center
-        rounded-2xl border border-border-light/70 bg-primary-50/90 p-6
+        rounded-2xl border border-primary-200 bg-primary-50 p-6
         dark:border-border-dark/60 dark:bg-background-secondary-dark/30
         dark:shadow-none md:p-8
       "

@@ -22,7 +22,7 @@ export default function EngineeringExpertise({ domains }: Readonly<{ domains: re
           {domains.map(({ _key, title, description, technologies }) => (
             <li
               key={_key}
-              className="flex min-w-0 flex-col gap-y-0 rounded-2xl border border-border-light/60 bg-background-secondary-light/70 p-4 dark:border-border-dark/60 dark:bg-background-secondary-dark/40 md:row-span-3 md:grid md:grid-rows-subgrid md:p-5"
+              className="flex min-w-0 flex-col gap-y-0 rounded-2xl border border-border-light bg-background-secondary-light p-4 shadow-card dark:shadow-none dark:border-border-dark/60 dark:bg-background-secondary-dark/40 md:row-span-3 md:grid md:grid-rows-subgrid md:p-5"
             >
               <Heading as="h3" className="mb-2! text-lg! md:text-xl!">{title}</Heading>
               <Text className="mb-0!">{description}</Text>

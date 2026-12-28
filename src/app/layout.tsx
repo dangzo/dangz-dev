@@ -28,7 +28,7 @@ export default function RootLayout({
     >
       <head>
         <meta name="msapplication-TileColor" content="#000000" />
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eee" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f6f9" />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
 
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png" />

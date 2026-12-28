@@ -37,11 +37,11 @@ const Button = ({
     
     // Type styles
     {
-      'rounded-lg border-2 border-gray-400 text-gray-500 hover:text-main-light hover:border-main-light dark:border-gray-400 dark:hover:border-primary-400 dark:hover:text-primary-400':
+      'rounded-lg border-2 border-gray-400 text-secondary-light hover:text-main-light hover:border-main-light dark:border-gray-400 dark:text-gray-500 dark:hover:border-primary-400 dark:hover:text-primary-400':
         type === 'ghost'
     },
     {
-      'bg-primary-600 text-white rounded-lg hover:bg-primary-500 hover:shadow-lg hover:shadow-primary-400/50':
+      'bg-accent-light text-white rounded-lg hover:bg-primary-600 dark:bg-primary-600 dark:hover:bg-primary-500 hover:shadow-lg hover:shadow-primary-400/50':
         type === 'primary'
     },
     {

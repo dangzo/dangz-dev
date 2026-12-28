@@ -28,12 +28,12 @@ function ExperienceRows({ entries }: Readonly<{ entries: readonly ExperienceEntr
           )}
           {/* Follows the title in the DOM; from lg it is placed in the left column beside it. */}
           <div className="mb-3 lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:mb-0 lg:self-start">
-            <p className="mb-1 font-heading text-xl font-semibold text-primary-600 dark:text-primary-400 md:text-2xl">
+            <p className="mb-1 font-heading text-xl font-semibold text-accent-light dark:text-primary-400 md:text-2xl">
               {item.company}
             </p>
             <Text
               size="x-small"
-              className="mb-0! font-semibold tracking-wide uppercase text-primary-500 dark:text-primary-300"
+              className="mb-0! font-semibold tracking-wide uppercase text-accent-light dark:text-primary-300"
             >
               {item.start} - {item.end}
             </Text>
