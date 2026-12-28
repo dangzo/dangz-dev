@@ -54,7 +54,7 @@ test.describe('About Page', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.getByRole('navigation', { name: 'About sections' }).getByRole('link', { name: 'Teamwork & Ownership' }).click();
-    await expect(page).toHaveURL(/#working-with-others$/);
+    await expect(page).toHaveURL(/#teamwork-and-ownership$/);
 
     const intro = page.locator('section', { has: page.getByRole('heading', { level: 1 }) });
     const teamwork = page.getByRole('region', { name: 'Teamwork & Ownership' });

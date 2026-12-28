@@ -7,7 +7,7 @@ import {
   HowIWork,
   IntroTextAndCTAs,
   LetsTalk,
-  WorkingWithOthers,
+  TeamworkAndOwnership,
 } from '@/features/about/components';
 
 export const metadata: Metadata = {
@@ -30,9 +30,9 @@ export default async function AboutPage() {
       : []),
     { id: 'journey', label: copy.experience.heading, content: <Experience {...copy.experience} /> },
     {
-      id: 'working-with-others',
+      id: 'teamwork-and-ownership',
       label: 'Teamwork & Ownership',
-      content: <WorkingWithOthers description={copy.workingWithOthers} />,
+      content: <TeamworkAndOwnership description={copy.workingWithOthers} />,
     },
     { id: 'how-i-work', label: 'How I work', content: <HowIWork steps={copy.howIWork} /> },
     { id: 'beyond', label: 'Beyond the stack', content: <BeyondTheStack description={copy.beyondTheStack} /> },

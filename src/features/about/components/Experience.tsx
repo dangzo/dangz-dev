@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { Heading, Text } from '@/components/ui';
 import type { ExperienceEntry } from '@/data/pageCopy';
 import FormattedPageCopy from '@/components/ui/FormattedPageCopy';
-import AboutSection from './AboutSection';
+import AboutSectionLayout from './AboutSectionLayout';
 import ResumeDownloadButton from './ResumeDownloadButton';
 
 const VISIBLE_ENTRIES = 4;
@@ -52,7 +52,7 @@ function Experience({ heading, entries }: Readonly<{ heading: string; entries: r
   const earlier = entries.slice(VISIBLE_ENTRIES);
 
   return (
-    <AboutSection heading={heading} action={<ResumeDownloadButton />} wide divider>
+    <AboutSectionLayout heading={heading} action={<ResumeDownloadButton />} wide divider>
       <ExperienceRows entries={recent} />
 
       {earlier.length > 0 && (
@@ -65,7 +65,7 @@ function Experience({ heading, entries }: Readonly<{ heading: string; entries: r
           </div>
         </details>
       )}
-    </AboutSection>
+    </AboutSectionLayout>
   );
 }
 

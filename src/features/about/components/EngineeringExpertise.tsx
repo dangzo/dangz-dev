@@ -1,7 +1,7 @@
 import { Heading, Text } from '@/components/ui';
 import type { ExpertiseDomain, ExpertiseTechnology } from '@/data/pageCopy';
 import { getLocalToolIcon } from '@/data/toolIcons';
-import AboutSection from './AboutSection';
+import AboutSectionLayout from './AboutSectionLayout';
 
 function getTechnologyIconUrl(technology: ExpertiseTechnology) {
   if (technology.iconUrl?.startsWith('https://cdn.sanity.io/images/')) {
@@ -17,7 +17,7 @@ export default function EngineeringExpertise({ domains }: Readonly<{ domains: re
   return (
     <>
       <span id="tools" aria-hidden="true" className="block scroll-mt-8" />
-      <AboutSection heading="Engineering expertise" wide>
+      <AboutSectionLayout heading="Engineering expertise" wide>
         <ul role="list" className="grid gap-3 sm:gap-4 md:auto-rows-[auto_1fr_auto] md:grid-cols-2 md:gap-5 lg:grid-cols-3">
           {domains.map(({ _key, title, description, technologies }) => (
             <li
@@ -58,7 +58,7 @@ export default function EngineeringExpertise({ domains }: Readonly<{ domains: re
             </li>
           ))}
         </ul>
-      </AboutSection>
+      </AboutSectionLayout>
     </>
   );
 }

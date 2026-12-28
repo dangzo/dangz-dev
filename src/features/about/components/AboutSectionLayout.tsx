@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { Heading } from '@/components/ui';
 
-type AboutSectionProps = Readonly<{
+type AboutSectionLayoutProps = Readonly<{
   heading: string;
   action?: React.ReactNode;
   // Puts the heading above full-width content instead of in the left column.
@@ -11,7 +11,7 @@ type AboutSectionProps = Readonly<{
   children: React.ReactNode;
 }>;
 
-export default function AboutSection({ heading, action, wide = false, divider = false, children }: AboutSectionProps) {
+export default function AboutSectionLayout({ heading, action, wide = false, divider = false, children }: AboutSectionLayoutProps) {
   return (
     <div
       className={clsx(
