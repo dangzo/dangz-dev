@@ -11,7 +11,7 @@ interface SidebarMobileToggleProps {
   hideLabel?: string;
   contentId?: string;
   defaultOpen?: boolean;
-  desktopBreakpoint?: 'md' | 'xl';
+  desktopBreakpoint?: 'md' | 'lg';
   closeOnEscape?: boolean;
 }
 
@@ -59,7 +59,7 @@ export default function SidebarMobileToggle({
     <SidebarMobileContext.Provider value={{ close, isOpen }}>
       <div
         onKeyDown={(event) => {
-          const desktopWidth = desktopBreakpoint === 'xl' ? 1280 : 768;
+          const desktopWidth = desktopBreakpoint === 'lg' ? 1024 : 768;
 
           if (closeOnEscape && isOpen && event.key === 'Escape' && !window.matchMedia(`(min-width: ${desktopWidth}px)`).matches) {
             event.preventDefault();
@@ -71,7 +71,7 @@ export default function SidebarMobileToggle({
         {header && (
           <div className={clsx('hidden border-b border-border-light dark:border-border-dark', {
             'mb-4 pb-4 md:block': desktopBreakpoint === 'md',
-            'mb-3 pb-3 xl:block': desktopBreakpoint === 'xl',
+            'mb-3 pb-3 lg:block': desktopBreakpoint === 'lg',
           })}>
             {header}
           </div>
@@ -85,7 +85,7 @@ export default function SidebarMobileToggle({
           aria-controls={contentId}
           className={clsx('mb-0 flex w-full items-center gap-3 rounded-lg px-1 py-2 text-left transition-colors active:bg-background-main-light/80 dark:active:bg-background-main-dark/50', {
             'md:hidden': desktopBreakpoint === 'md',
-            'xl:hidden': desktopBreakpoint === 'xl',
+            'lg:hidden': desktopBreakpoint === 'lg',
           })}
         >
           <span className="min-w-0 flex-1 text-sm font-semibold text-main-light dark:text-main-dark">
@@ -98,7 +98,7 @@ export default function SidebarMobileToggle({
           id={contentId}
           className={clsx({
             'md:block': desktopBreakpoint === 'md',
-            'xl:block': desktopBreakpoint === 'xl',
+            'lg:block': desktopBreakpoint === 'lg',
             'mt-4 block': isOpen,
             hidden: !isOpen,
           })}

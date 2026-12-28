@@ -69,20 +69,225 @@ export type Reaction = {
   sortOrder?: number
 }
 
+export type SanityImageAssetReference = {
+  _ref: string
+  _type: 'reference'
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
+}
+
+export type AboutPageCopy = {
+  _id: string
+  _type: 'aboutPageCopy'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  introduction?: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal'
+    listItem?: never
+    markDefs?: Array<{
+      href?: string
+      _type: 'link'
+      _key: string
+    }>
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
+  howIWork?: Array<{
+    title?: string
+    description?: Array<{
+      children?: Array<{
+        marks?: Array<string>
+        text?: string
+        _type: 'span'
+        _key: string
+      }>
+      style?: 'normal'
+      listItem?: never
+      markDefs?: Array<{
+        href?: string
+        _type: 'link'
+        _key: string
+      }>
+      level?: number
+      _type: 'block'
+      _key: string
+    }>
+    _type: 'workStep'
+    _key: string
+  }>
+  workingWithOthers?: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal'
+    listItem?: never
+    markDefs?: Array<{
+      href?: string
+      _type: 'link'
+      _key: string
+    }>
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
+  experience?: {
+    heading?: string
+    entries?: Array<{
+      title?: string
+      company?: string
+      specialty?: string
+      start?: string
+      end?: string
+      description?: Array<{
+        children?: Array<{
+          marks?: Array<string>
+          text?: string
+          _type: 'span'
+          _key: string
+        }>
+        style?: 'normal'
+        listItem?: never
+        markDefs?: Array<{
+          href?: string
+          _type: 'link'
+          _key: string
+        }>
+        level?: number
+        _type: 'block'
+        _key: string
+      }>
+      _type: 'experienceEntry'
+      _key: string
+    }>
+  }
+  engineeringExpertise?: {
+    domains?: Array<{
+      title?: string
+      description?: string
+      technologies?: Array<{
+        name?: string
+        icon?: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          _type: 'image'
+        }
+        _type: 'selectedTool'
+        _key: string
+      }>
+      _type: 'expertiseDomain'
+      _key: string
+    }>
+  }
+  selectedTools?: {
+    groups?: Array<{
+      title?: string
+      tools?: Array<{
+        name?: string
+        icon?: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          _type: 'image'
+        }
+        _type: 'selectedTool'
+        _key: string
+      }>
+      _type: 'toolGroup'
+      _key: string
+    }>
+  }
+  beyondTheStack?: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal'
+    listItem?: never
+    markDefs?: Array<{
+      href?: string
+      _type: 'link'
+      _key: string
+    }>
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
+}
+
+export type SanityImageCrop = {
+  _type: 'sanity.imageCrop'
+  top?: number
+  bottom?: number
+  left?: number
+  right?: number
+}
+
+export type SanityImageHotspot = {
+  _type: 'sanity.imageHotspot'
+  x?: number
+  y?: number
+  height?: number
+  width?: number
+}
+
+export type GlobalPageCopy = {
+  _id: string
+  _type: 'globalPageCopy'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  professionalTitle?: {
+    line1?: string
+    line2?: string
+  }
+}
+
 export type HomepageSettings = {
   _id: string
   _type: 'homepageSettings'
   _createdAt: string
   _updatedAt: string
   _rev: string
+  heroTitle?: {
+    line1?: string
+    line2?: string
+  }
+  heroDescription?: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal'
+    listItem?: never
+    markDefs?: Array<{
+      href?: string
+      _type: 'link'
+      _key: string
+    }>
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
   featuredPost?: PostReference
-}
-
-export type SanityImageAssetReference = {
-  _ref: string
-  _type: 'reference'
-  _weak?: boolean
-  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
+  contactDescription?: string
 }
 
 export type LegacyPostBody = {
@@ -232,22 +437,6 @@ export type Code = {
   highlightedLines?: Array<number>
 }
 
-export type SanityImageCrop = {
-  _type: 'sanity.imageCrop'
-  top?: number
-  bottom?: number
-  left?: number
-  right?: number
-}
-
-export type SanityImageHotspot = {
-  _type: 'sanity.imageHotspot'
-  x?: number
-  y?: number
-  height?: number
-  width?: number
-}
-
 export type Topic = {
   _id: string
   _type: 'topic'
@@ -258,6 +447,44 @@ export type Topic = {
   slug?: Slug
   description?: string
   editorialGuidance?: string
+}
+
+export type SanityReleaseMetadata = {
+  _type: 'sanity.releaseMetadata'
+  title?: string
+  description?: string
+  releaseType?: 'asap' | 'scheduled' | 'undecided'
+  intendedPublishAt?: string
+  cardinality?: 'many' | 'one'
+}
+
+export type SystemRelease = {
+  _id: string
+  _type: 'system.release'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  state?:
+    | 'active'
+    | 'archiving'
+    | 'unarchiving'
+    | 'archived'
+    | 'published'
+    | 'publishing'
+    | 'scheduled'
+    | 'scheduling'
+  error?: {
+    message?: string
+  }
+  publishAt?: string
+  publishedAt?: string
+  metadata?: SanityReleaseMetadata
+  finalDocumentStates?: Array<{
+    id?: string
+    _key: string
+  }>
+  userId?: string
 }
 
 export type Table = {
@@ -378,8 +605,12 @@ export type AllSanitySchemaTypes =
   | Tag
   | Slug
   | Reaction
-  | HomepageSettings
   | SanityImageAssetReference
+  | AboutPageCopy
+  | SanityImageCrop
+  | SanityImageHotspot
+  | GlobalPageCopy
+  | HomepageSettings
   | LegacyPostBody
   | CodeVariant
   | CodeGroup
@@ -387,9 +618,9 @@ export type AllSanitySchemaTypes =
   | TagReference
   | Post
   | Code
-  | SanityImageCrop
-  | SanityImageHotspot
   | Topic
+  | SanityReleaseMetadata
+  | SystemRelease
   | Table
   | TableRow
   | SanityImagePaletteSwatch

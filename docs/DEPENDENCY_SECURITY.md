@@ -6,7 +6,7 @@ The constraints below were recorded during the 2026-10-04 review in [issue #170]
 
 Root `package.json` resolutions override upstream pins without upgrading unrelated direct dependencies. Yarn's incompatible-resolution warnings are expected for these intentional overrides. Remove an override when every introducing parent supports a patched version naturally.
 
-The GraphiQL plugin pins a markdown-it 12.x consumer, so its documentation renderer needs smoke testing against 14.3.1. The `tmp` consumers use the retained temporary-file APIs. UUID 11.1.1 supplies both CommonJS and ESM exports, retaining Lighthouse's `require('uuid').v4()` and typeid-js's UUID APIs; forcing the ESM-only latest major globally would also change unrelated consumers.
+The GraphiQL plugin pins a markdown-it 12.x consumer, so its documentation renderer needs smoke testing against 14.3.1. The `tmp` consumers use the retained temporary-file APIs. UUID 11.1.1 supplies both CommonJS and ESM exports, retaining Lighthouse's `require('uuid').v4()` and typeid-js's UUID APIs; forcing the ESM-only latest major globally would also change unrelated consumers. Sanity 7 uses UUID 14. The scoped Sanity resolution keeps Yarn Classic from conflating its request with the Lighthouse override.
 
 ## Unresolved alerts and mitigations
 

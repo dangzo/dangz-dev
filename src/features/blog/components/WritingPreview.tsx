@@ -27,9 +27,9 @@ export default function WritingPreview({ post, summary, source }: WritingPreview
     : null;
 
   return (
-    <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border-light bg-background-main-light dark:border-border-dark dark:bg-background-main-dark">
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border-light bg-background-secondary-light shadow-card dark:border-border-dark dark:bg-background-main-dark dark:shadow-none">
       {image && (
-        <div className="aspect-video w-full shrink-0 overflow-hidden bg-background-secondary-light dark:bg-background-secondary-dark">
+        <div className="aspect-video w-full shrink-0 overflow-hidden bg-background-main-light dark:bg-background-secondary-dark">
           {href
             ? (
               <Link href={href} aria-label={`Open article: ${post.title}`} className="block h-full w-full focus-visible:-outline-offset-2">
@@ -85,13 +85,13 @@ export function WritingPreviewSkeleton() {
   return (
     <div role="status" aria-label="Loading the latest writing" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {['first', 'second', 'third', 'fourth'].map((key, index) => (
-        <div key={key} aria-hidden="true" className={`${index === 3 ? 'hidden md:flex lg:hidden' : 'flex'} flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark`}>
-          <div className="aspect-video w-full bg-background-secondary-light dark:bg-background-secondary-dark" />
+        <div key={key} aria-hidden="true" className={`${index === 3 ? 'hidden md:flex lg:hidden' : 'flex'} flex-col overflow-hidden rounded-xl border border-border-light bg-background-secondary-light dark:border-border-dark dark:bg-transparent`}>
+          <div className="aspect-video w-full bg-background-main-light dark:bg-background-secondary-dark" />
           <div className="space-y-3 p-6 md:p-5">
-            <div className="h-5 w-24 rounded bg-background-secondary-light dark:bg-background-secondary-dark" />
-            <div className="h-14 rounded bg-background-secondary-light dark:bg-background-secondary-dark" />
+            <div className="h-5 w-24 rounded bg-background-main-light dark:bg-background-secondary-dark" />
+            <div className="h-14 rounded bg-background-main-light dark:bg-background-secondary-dark" />
           </div>
-          <div className="mx-6 mb-6 h-18 rounded bg-background-secondary-light dark:bg-background-secondary-dark md:mx-5 md:mb-5" />
+          <div className="mx-6 mb-6 h-18 rounded bg-background-main-light dark:bg-background-secondary-dark md:mx-5 md:mb-5" />
         </div>
       ))}
     </div>

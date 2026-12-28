@@ -24,7 +24,7 @@ For definition changes, check frontmatter, YAML/TOML, links/symlinks, and `git d
 
 - Use Node/Yarn from root `package.json`; install both workspaces with `yarn install --frozen-lockfile` and keep the single lockfile.
 - Upgrade `sanity` and `@sanity/vision` together in the root and Studio manifests. With different Sanity versions, Yarn Classic can resolve Studio plugin peers against the root version and produce incompatible plugin types.
-- Run the site with `yarn dev`, Studio with `yarn workspace studio dev`. Configure root `.env` and `studio/.env`; read Studio variable names from config/CLI files. Keep `SANITY_API_READ_ONLY_TOKEN` (preview), `SANITY_API_WRITE_TOKEN` (reactions), and `SANITY_REVALIDATE_SECRET` (webhook) server-side.
+- Run the site with `yarn dev`, Studio with `yarn workspace studio dev`. Configure root `.env` and `studio/.env`; read Studio variable names from config/CLI files. Keep `SANITY_API_READ_ONLY_TOKEN` (preview), `SANITY_API_WRITE_TOKEN` (reactions), and `SANITY_REVALIDATE_SECRET` (webhook) server-side. Set `SANITY_TOPIC_MODEL=primary` to read topics from Sanity; without it, newer posts show no topic. See [BLOG_TOPICS](BLOG_TOPICS.md).
 - `LOCAL_EDITORIAL_PREVIEW=true yarn dev` overrides known Home/listing summaries from `src/data/blogTopics.ts` in development only. Omit it to compare CMS excerpts. Remove the helper only after migrated CMS excerpts are verified; production and search continue using CMS copy.
 
 ## Validate the affected behavior
@@ -46,6 +46,7 @@ Run from the repository root; select checks by impact and report failures/unavai
 
 | Concern | Spec or contract |
 | --- | --- |
+| Published General, Home, and About copy | `E2E_PAGE_COPY=true yarn test:e2e src/tests/e2e/page-copy.spec.ts`. Ordinary Home and About specs cover the built-in copy. |
 | Topics, drafts, publication split | `topics.spec.ts`; repeat with `E2E_PREVIEW_DRAFTS=true` |
 | Next-read recommendations | `related-posts.spec.ts`; repeat with `E2E_PREVIEW_DRAFTS=true`; metadata operation is `AllRelatedPosts` |
 | Image viewer | `article-image-viewer.spec.ts`; fixture-post-5 cover/landscape/portrait images, intercepted image responses |
@@ -73,11 +74,48 @@ Spec filenames above live under `src/tests/e2e/`. Timing/integration fixtures do
 - `predev`/`prebuild` generate `src/data/buildVersion.ts`; keep incidental changes out of unrelated diffs.
 - Preserve the Next.js-managed block in `AGENTS.md` verbatim; its generator checks exact content.
 
+## Publish page copy
+
+Open **General**, **Home**, or **About** directly under **Content** in Sanity Studio. Each document publishes independently. Open **Blog → Posts** or **Blog → Topics** to edit blog content.
+
+| Document | Editable content |
+| --- | --- |
+| **General** | Professional title above the Home and About introductions |
+| **Home** | Hero title and formatted description, featured article, and the Let’s keep in touch description |
+| **About** | Formatted introduction, How I work blocks, formatted Teamwork & Ownership text, Experience heading and entries, Engineering expertise domains, descriptions, and technologies, and formatted Beyond the stack text |
+
+Use the optional second line to choose where either title breaks. Formatted descriptions support paragraphs, bold, italics, and links. In About, arrange blocks, experience entries, expertise domains, and technologies in the order they should appear. The first four experience entries appear by default, and any remaining entries are available under **Earlier roles**. Experience dates are text labels, so you can enter values such as `Jul 2026`, `2015`, or `Present`.
+
+Each expertise domain has a title and short description. Technologies are optional and can display their names alone, use matching bundled icons, or show images added through **Find icon** or an SVG, PNG, or WebP upload. The site shows every icon in greyscale and inverts it in dark mode, so single-colour logos with a transparent background work best. Existing About documents use the six built-in domains until you publish **Engineering expertise**. An empty published expertise section hides the section and its About shortcut. Legacy Selected tools data is retained for recovery.
+
+Studio starts new documents with the site’s existing copy. The Home form uses the existing Homepage document and keeps its featured article selection. Existing documents can show empty hero fields because Studio applies the defaults only at document creation. The site uses its built-in copy for any fields the editor has yet to fill and keeps serving published copy while you edit drafts. After publishing, the webhook refreshes the affected pages on their next visit. Changes also flow through the hourly cache refresh.
+
+For rollout, deploy the site, update the [signed webhook](#configure-the-signed-sanity-revalidation-webhook), then deploy Studio. On a test dataset, confirm a saved draft leaves the public copy intact, publishing updates the expected pages without another site release, and the featured article can be selected and cleared from Home. Page copy reads use GROQ and require no GraphQL deploy.
+
 ## Publish the homepage featured article
 
-In Sanity Studio, open **Homepage → Featured article**, choose a published post, then click **Publish**. The featured card uses the article’s title, excerpt, cover, and image description. To hide it, clear the field and publish Homepage.
+In **Home → Featured writing**, choose a published post in **Featured article**, then publish Home. The featured card uses the article’s title, excerpt, cover, and image description. To hide it, clear the field and publish Home. Publishing refreshes the hero copy, contact description, and featured article together.
 
-When rolling this out, deploy the site and Studio, then add `homepageSettings` to the [signed Sanity revalidation webhook filter](STUDIO_TOPICS.md#separate-live-rollout). Publishing Homepage then refreshes the site on its next visit. The site also checks for changes on its hourly cache interval.
+## Configure the signed Sanity revalidation webhook
+
+Point the webhook to `/api/revalidate` and use the same signing secret as `SANITY_REVALIDATE_SECRET` on the site. Enable create, update, and delete events with draft and version triggers disabled. Use this GROQ filter for the supported document types.
+
+```groq
+_type in ["post", "topic", "tag", "homepageSettings", "globalPageCopy", "aboutPageCopy"]
+```
+
+Keep the projection that includes the prior article slug for updates and deletions.
+
+```groq
+{
+  "_type": coalesce(after()._type, before()._type),
+  "operation": delta::operation(),
+  "slug": coalesce(after().slug, before().slug),
+  "previousSlug": before().slug.current
+}
+```
+
+See the [route handler](../src/app/api/revalidate/route.ts) for the routes and cache tags affected by each document type.
 
 ## Release from GitHub
 

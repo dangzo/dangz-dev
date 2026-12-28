@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getE2EPageCopy } from '@/test-support/e2e/page-copy-fixtures';
 import { getE2EFeaturedPost, getE2EGraphQLResponse } from '@/test-support/e2e/sanity-fixtures';
 
 interface GraphQLRequestBody {
@@ -7,9 +8,14 @@ interface GraphQLRequestBody {
   variables?: unknown;
 }
 
-export function GET() {
+export function GET(request: Request) {
   if (process.env.E2E_FIXTURES !== 'true') {
     return new NextResponse(null, { status: 404 });
+  }
+
+  const section = new URL(request.url).searchParams.get('pageCopy');
+  if (section === 'global' || section === 'home' || section === 'about') {
+    return NextResponse.json(process.env.E2E_PAGE_COPY === 'true' ? getE2EPageCopy(section) : null);
   }
 
   return NextResponse.json(getE2EFeaturedPost());

@@ -2,6 +2,9 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ProfessionalTitle from '@/components/layout/ProfessionalTitle';
+import FormattedPageCopy from '@/components/ui/FormattedPageCopy';
+import PageTitleLines from '@/components/ui/PageTitleLines';
+import { getGlobalPageCopy, getHomePageCopy } from '@/api/pageCopy';
 import { Button } from '@/components/ui';
 import { links } from '@/data/siteMetadata';
 import { contactAnalytics } from '@/utils/contactAnalytics';
@@ -16,21 +19,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [global, copy] = await Promise.all([getGlobalPageCopy(), getHomePageCopy()]);
+
   return (
-    <article className="mx-auto max-w-6xl pb-8">
+    <article className="pb-8">
       <div className="grid gap-8 pt-8 md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-20">
         <div className="max-w-3xl">
-          <ProfessionalTitle className="mb-5" />
-          <h1 className="font-heading text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
-            Hi, I’m Daniele.
+          <ProfessionalTitle className="mb-5" title={global.professionalTitle} />
+          <h1 className="font-heading text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl wrap-break-word">
+            <PageTitleLines {...copy.heroTitle} />
           </h1>
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-secondary-light dark:text-secondary-dark md:text-lg">
-            I help decide what a feature should do, how it should feel to use, and which details are worth getting right.
-          </p>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-secondary-light dark:text-secondary-dark md:text-lg">
-            Frontend is my specialty. I work with coding agents to deliver features across the stack, guiding implementation, testing behavior, and iterating on UI/UX until the experience feels right.
-          </p>
+          <div className="mt-6 grid max-w-3xl gap-4">
+            <FormattedPageCopy value={copy.heroDescription} size="large" paragraphClassName="mb-0! leading-relaxed md:leading-relaxed" />
+          </div>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Button to="/about#journey" size="large">Explore my experience <span aria-hidden="true">→</span></Button>
             <Link href="/blog" className="py-3 font-medium underline decoration-primary-500/40 underline-offset-8 hover:text-accent-light dark:hover:text-accent-dark">Read the blog <span aria-hidden="true">→</span></Link>
@@ -57,10 +59,10 @@ export default function HomePage() {
         <div className="flex flex-wrap gap-3"><Suspense fallback={<TopTagsSkeleton />}><TopTags /></Suspense></div>
       </section>
 
-      <section className="mt-10 flex flex-col justify-between gap-5 rounded-2xl bg-background-secondary-light p-6 dark:bg-background-secondary-dark sm:flex-row sm:items-center md:p-8">
+      <section className="mt-10 flex flex-col justify-between gap-5 rounded-2xl bg-background-secondary-light p-6 shadow-card dark:shadow-none dark:bg-background-secondary-dark sm:flex-row sm:items-center md:p-8">
         <div>
           <h2 className="font-heading text-2xl font-semibold">Let’s keep in touch</h2>
-          <p className="mt-2 max-w-2xl leading-relaxed text-secondary-light dark:text-secondary-dark">Working on something interesting, or want to talk about a post you read here? Send me a message. I’d be glad to hear from you.</p>
+          <p className="mt-2 max-w-2xl leading-relaxed text-secondary-light dark:text-secondary-dark">{copy.contactDescription}</p>
           <a
             {...contactAnalytics({ name: 'outbound_link_clicked', destination_host: 'github.com', placement: 'home' })}
             href={links.github}

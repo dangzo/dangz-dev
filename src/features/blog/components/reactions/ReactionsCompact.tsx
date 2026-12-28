@@ -10,7 +10,7 @@ export interface ReactionsCompactProps {
 }
 
 const skeletonKeys = ['one', 'two', 'three', 'four', 'five'] as const;
-const compactCountClassName = 'text-[12px] text-secondary-light/70 dark:text-secondary-dark/70 leading-none tabular-nums';
+const compactCountClassName = 'text-[12px] text-secondary-light dark:text-secondary-dark/70 leading-none tabular-nums';
 
 const ReactionsCompactSkeleton = () => {
   return (

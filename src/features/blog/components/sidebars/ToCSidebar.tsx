@@ -16,13 +16,13 @@ export default function ToCSidebar({ post }: Readonly<ToCSidebarProps>) {
   }
 
   return (
-    <div data-article-toc className="space-y-4 xl:sticky xl:top-12 xl:space-y-6">
-      <section className="rounded-xl border border-border-light bg-background-secondary-light p-3 dark:border-border-dark dark:bg-background-secondary-dark xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0 xl:dark:bg-transparent">
+    <div data-article-toc className="space-y-4 lg:sticky lg:top-12 lg:space-y-6">
+      <section className="rounded-xl border border-border-light bg-background-secondary-light p-3 dark:border-border-dark dark:bg-background-secondary-dark lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:dark:bg-transparent">
         <SidebarMobileToggle
           showLabel="Show Table of Contents"
           hideLabel="Hide Table of Contents"
           contentId="post-toc-content"
-          desktopBreakpoint="xl"
+          desktopBreakpoint="lg"
           closeOnEscape
           header={(
             <>

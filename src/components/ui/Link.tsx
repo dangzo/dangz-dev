@@ -25,13 +25,13 @@ export default function Link({ href, className, type = 'primary', size = 'medium
       'text-lg md:text-xl lg:text-2xl leading-7 md:leading-8': size === 'x-large',
     },
     {
-      'text-accent-light dark:text-accent-dark hover:text-primary-500 dark:hover:text-primary-300': type === 'accent',
-      'text-main-light dark:text-main-dark hover:text-primary-500 dark:hover:text-primary-500': type === 'primary',
+      'text-accent-light dark:text-accent-dark hover:text-primary-600 dark:hover:text-primary-300': type === 'accent',
+      'text-main-light dark:text-main-dark hover:text-primary-600 dark:hover:text-primary-500': type === 'primary',
       'text-secondary-light dark:text-secondary-dark hover:text-secondary-dark dark:hover:text-secondary-light': type === 'secondary',
     },
     {
-      'text-primary-500 dark:text-primary-300': isActive && type === 'accent',
-      'text-primary-500 dark:text-primary-500': isActive && type === 'primary',
+      'text-accent-light dark:text-primary-300': isActive && type === 'accent',
+      'text-accent-light dark:text-primary-500': isActive && type === 'primary',
       'text-secondary-dark dark:text-secondary-light': isActive && type === 'secondary',
     },
   ]);

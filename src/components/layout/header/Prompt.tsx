@@ -26,7 +26,7 @@ const Prompt = () => {
     return '/' + segments.slice(0, index + 1).join('/');
   }, [segments]);
 
-  const pathnameClasses = 'relative inline-flex text-primary-500 dark:text-primary-400 font-mono';
+  const pathnameClasses = 'relative inline-flex text-accent-light dark:text-primary-400 font-mono';
   const linkClasses = 'hover:underline hover:underline-offset-4 hover:text-accent-dark';
 
   return (

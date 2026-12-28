@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
+import { getAboutPageCopy, getGlobalPageCopy } from '@/api/pageCopy';
 import {
   BeyondTheStack,
+  EngineeringExpertise,
   Experience,
   HowIWork,
   IntroTextAndCTAs,
   LetsTalk,
-  SelectedTools,
+  TeamworkAndOwnership,
 } from '@/features/about/components';
 
 export const metadata: Metadata = {
@@ -15,30 +17,61 @@ export const metadata: Metadata = {
   },
 };
 
-const sections = [
-  { id: 'how-i-work', label: 'How I work', component: HowIWork },
-  { id: 'journey', label: 'Experience', component: Experience },
-  { id: 'tools', label: 'Selected tools', component: SelectedTools },
-  { id: 'beyond', label: 'Beyond the stack', component: BeyondTheStack },
-  { id: 'contact', label: 'Let’s talk', component: LetsTalk },
-] as const;
+export default async function AboutPage() {
+  const [global, copy] = await Promise.all([getGlobalPageCopy(), getAboutPageCopy()]);
+  const { domains } = copy.engineeringExpertise;
+  const sections = [
+    ...(domains.length
+      ? [{
+        id: 'engineering-expertise',
+        label: 'Engineering expertise',
+        content: <EngineeringExpertise domains={domains} />,
+      }]
+      : []),
+    { id: 'journey', label: copy.experience.heading, content: <Experience {...copy.experience} /> },
+    {
+      id: 'teamwork-and-ownership',
+      label: 'Teamwork & Ownership',
+      content: <TeamworkAndOwnership description={copy.workingWithOthers} />,
+    },
+    { id: 'how-i-work', label: 'How I work', content: <HowIWork steps={copy.howIWork} /> },
+    { id: 'beyond', label: 'Beyond the stack', content: <BeyondTheStack description={copy.beyondTheStack} /> },
+    { id: 'contact', label: 'Let’s talk', content: <LetsTalk /> },
+  ];
 
-export default function AboutPage() {
+  const shortcutLinks = sections.map(({ id, label }) => (
+    <a key={id} href={`#${id}`} className="py-2 hover:text-accent-light dark:hover:text-accent-dark">
+      {label}
+    </a>
+  ));
+
   return (
-    <article className="mx-auto max-w-6xl sm:py-4 md:py-12">
-      <IntroTextAndCTAs />
+    <article className="sm:py-4 md:py-12">
+      <IntroTextAndCTAs professionalTitle={global.professionalTitle} introduction={copy.introduction} />
 
-      <nav aria-label="About sections" className="mb-12 flex flex-wrap justify-center gap-x-6 gap-y-3 border-y border-border-light py-5 text-sm font-medium dark:border-border-dark">
-        {sections.map(({ id, label }) => (
-          <a key={id} href={`#${id}`} className="py-2 hover:text-accent-light dark:hover:text-accent-dark">
-            {label}
-          </a>
-        ))}
+      <nav
+        aria-label="About sections"
+        className="mb-12 hidden flex-wrap gap-x-6 gap-y-2 border-y border-border-light py-3 text-sm font-medium dark:border-border-dark lg:flex"
+      >
+        {shortcutLinks}
       </nav>
 
-      {sections.map(({ id, label, component: Section }) => (
-        <section key={id} id={id} aria-label={label} className="scroll-mt-8">
-          <Section />
+      <details className="mb-8 border-y border-border-light text-sm font-medium dark:border-border-dark lg:hidden">
+        <summary className="cursor-pointer py-3 text-main-light dark:text-main-dark">On this page</summary>
+        <nav aria-label="About sections" className="grid pb-2 sm:grid-cols-2 sm:gap-x-6">
+          {shortcutLinks}
+        </nav>
+      </details>
+
+      {sections.map(({ id, label, content }) => (
+        <section
+          key={id}
+          id={id}
+          aria-label={label}
+          tabIndex={-1}
+          className="scroll-mt-8"
+        >
+          {content}
         </section>
       ))}
     </article>

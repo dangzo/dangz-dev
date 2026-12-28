@@ -40,12 +40,13 @@ export default async function PostPage({ params, }: Readonly<PostPageProps>) {
   const relatedPosts = await getRelatedPosts(post);
   const lqip = post.image?.asset?.metadata?.lqip;
   const hasToc = extractTocFromBody(post.body).length > 0;
-  const imageSizes = `${hasToc ? '(min-width: 1280px) 608px, ' : ''}(min-width: 818px) 770px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)`;
+  const tocImageSizes = hasToc ? '(min-width: 1072px) 736px, (min-width: 1024px) calc(100vw - 21rem), ' : '';
+  const imageSizes = `${tocImageSizes}(min-width: 784px) 736px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)`;
 
   return (
     <ArticleImageViewer key={post._id}>
-      <section aria-label="Article content" className="min-w-0 xl:col-start-2 xl:row-start-1 xl:group-not-has-data-article-toc/article:col-start-1">
-        <article data-article-body className="mx-auto min-w-0 max-w-[70ch]">
+      <section aria-label="Article content" className="min-w-0 lg:col-start-2 lg:row-start-1 lg:group-not-has-data-article-toc/article:col-start-1">
+        <article data-article-body className="min-w-0 max-w-[46rem]">
           {post.image
             ? (
               <div className="mb-5 sm:mb-6 md:mb-8 rounded-lg overflow-hidden">
