@@ -168,7 +168,7 @@ test.describe('About Page', () => {
     const technologyLists = expertise.getByRole('list', { name: 'Technologies' });
     const expectedTechnologies = [
       ['Claude Code', 'Codex', 'MCP'],
-      ['TypeScript', 'Vue', 'Nuxt', 'React', 'Next.js'],
+      ['TypeScript', 'Vue', 'Nuxt', 'React', 'Next.js', 'TanStack Query'],
       ['Figma', 'Storybook', 'Tailwind CSS'],
       ['Node.js', 'GraphQL', 'OpenAPI', 'PostgreSQL', 'WebSocket'],
       ['Vitest', 'Playwright', 'Lighthouse', 'Sentry'],

@@ -30,7 +30,7 @@ export default function EngineeringExpertise({ domains }: Readonly<{ domains: re
                 <ul
                   role="list"
                   aria-label="Technologies"
-                  className="mt-4 flex flex-wrap content-start gap-x-3.5 gap-y-1.5 md:min-h-13.5 font-body text-sm leading-5 text-secondary-light dark:text-secondary-dark"
+                  className="mt-4 flex flex-wrap content-start gap-x-3.5 gap-y-1.5 md:min-h-13.5 lg:min-h-21 xl:min-h-13.5 font-body text-sm leading-5 text-secondary-light dark:text-secondary-dark"
                 >
                   {technologies.map((technology) => {
                     const iconUrl = getTechnologyIconUrl(technology);

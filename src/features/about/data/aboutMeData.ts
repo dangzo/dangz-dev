@@ -11,12 +11,12 @@ const expertise = [
     key: 'frontend-architecture',
     title: 'Frontend architecture',
     description: 'I build frontend systems that can grow with the product. I define component boundaries, decide where state and data should live, and choose type-safe interfaces and rendering strategies that fit the feature.',
-    technologies: ['TypeScript', 'Vue', 'Nuxt', 'React', 'Next.js'],
+    technologies: ['TypeScript', 'Vue', 'Nuxt', 'React', 'Next.js', 'TanStack Query'],
   },
   {
     key: 'product-ui-ux',
     title: 'Product & UI/UX',
-    description: 'I own features from interaction design through release. I build accessible, complex interfaces around reusable components and refine the experience as the feature takes shape.',
+    description: 'I own features from interaction design through release. I build accessible, complex interfaces, from dashboards to data-heavy tables, around reusable components and refine the experience as the feature takes shape.',
     technologies: ['Figma', 'Storybook', 'Tailwind CSS'],
   },
   {
