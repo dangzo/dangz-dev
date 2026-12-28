@@ -1,11 +1,11 @@
 const localToolIcons = [
   'aggrid', 'agile', 'aws', 'claude-code', 'codex', 'copilot', 'css3', 'cursor',
-  'cypress', 'datadog', 'design-components', 'docker', 'figma', 'github', 'graphql',
-  'highcharts', 'html5', 'javascript', 'jest', 'jotai', 'materialui', 'netlify',
-  'nextjs', 'nodejs', 'nuxtjs', 'pinia', 'playwright', 'react-query', 'react',
+  'cypress', 'datadog', 'design-components', 'docker', 'figma', 'github', 'github-actions', 'graphql',
+  'highcharts', 'html5', 'javascript', 'jest', 'jotai', 'lighthouse', 'materialui', 'mcp', 'netlify',
+  'nextjs', 'nodejs', 'nuxtjs', 'openapi', 'pinia', 'playwright', 'postgresql', 'react-query', 'react',
   'redux', 'remix', 'rest', 'sass', 'sentry', 'storybook', 'swagger',
   'tailwindcss', 'testing-library', 'typescript', 'vercel', 'vite', 'vitest',
-  'vscode', 'vue', 'vuetify', 'webpack', 'zustand',
+  'vscode', 'vue', 'vuetify', 'webpack', 'websocket', 'zustand',
 ] as const;
 
 type LocalToolIcon = typeof localToolIcons[number];
@@ -18,8 +18,7 @@ const iconAliases = new Map<string, LocalToolIcon>([
   ['html', 'html5'],
   ['mui', 'materialui'],
   ['nuxt', 'nuxtjs'],
-  ['openapi', 'swagger'],
-  ['restopenapi', 'swagger'],
+  ['restopenapi', 'openapi'],
   ['tanstackquery', 'react-query'],
   ['visualstudiocode', 'vscode'],
 ]);

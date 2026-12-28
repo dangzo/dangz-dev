@@ -167,16 +167,36 @@ test.describe('About Page', () => {
 
     const technologyLists = expertise.getByRole('list', { name: 'Technologies' });
     const expectedTechnologies = [
-      ['Claude Code', 'Codex'],
-      ['TypeScript', 'JavaScript', 'Vue', 'React', 'Nuxt', 'Next.js'],
-      ['Figma', 'Storybook', 'HTML', 'CSS'],
-      ['Node.js', 'REST', 'GraphQL', 'OpenAPI', 'WebSocket'],
+      ['Claude Code', 'Codex', 'MCP'],
+      ['TypeScript', 'Vue', 'Nuxt', 'React', 'Next.js'],
+      ['Figma', 'Storybook', 'Tailwind CSS'],
+      ['Node.js', 'GraphQL', 'OpenAPI', 'PostgreSQL', 'WebSocket'],
       ['Vitest', 'Playwright', 'Lighthouse', 'Sentry'],
-      ['Git', 'Docker', 'CI/CD'],
+      ['GitHub Actions', 'Docker', 'Vite'],
     ];
 
     for (const [index, technologies] of expectedTechnologies.entries()) {
       await expect(technologyLists.nth(index).getByRole('listitem')).toHaveText(technologies);
+      await expect(technologyLists.nth(index).locator('img')).toHaveCount(technologies.length);
+    }
+  });
+
+  test('expertise cards share one height and line up their technologies', async ({ page }) => {
+    const technologyLists = page.getByRole('region', { name: 'Engineering expertise' })
+      .getByRole('list', { name: 'Technologies' });
+
+    for (const width of [768, 1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const cards = await technologyLists.evaluateAll((lists) => lists.map((list) => {
+        const card = list.parentElement!.getBoundingClientRect();
+
+        return { height: card.height, technologiesY: list.getBoundingClientRect().y - card.y };
+      }));
+
+      for (const { height, technologiesY } of cards) {
+        expect(Math.abs(height - cards[0].height)).toBeLessThan(1);
+        expect(Math.abs(technologiesY - cards[0].technologiesY)).toBeLessThan(1);
+      }
     }
   });
 

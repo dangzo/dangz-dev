@@ -5,25 +5,25 @@ const expertise = [
     key: 'agentic-engineering',
     title: 'Agentic engineering',
     description: 'I give coding agents clear specs and relevant codebase context, split independent work across parallel sessions, and review how the changes fit together. I refine the workflow where handoffs or reviews slow it down.',
-    technologies: ['Claude Code', 'Codex'],
+    technologies: ['Claude Code', 'Codex', 'MCP'],
   },
   {
     key: 'frontend-architecture',
     title: 'Frontend architecture',
     description: 'I build frontend systems that can grow with the product. I define component boundaries, decide where state and data should live, and choose type-safe interfaces and rendering strategies that fit the feature.',
-    technologies: ['TypeScript', 'JavaScript', 'Vue', 'React', 'Nuxt', 'Next.js'],
+    technologies: ['TypeScript', 'Vue', 'Nuxt', 'React', 'Next.js'],
   },
   {
     key: 'product-ui-ux',
     title: 'Product & UI/UX',
-    description: 'I own features from interaction design through release. I build complex interfaces around reusable components and refine the experience as the feature takes shape.',
-    technologies: ['Figma', 'Storybook', 'HTML', 'CSS'],
+    description: 'I own features from interaction design through release. I build accessible, complex interfaces around reusable components and refine the experience as the feature takes shape.',
+    technologies: ['Figma', 'Storybook', 'Tailwind CSS'],
   },
   {
     key: 'full-stack-integrations',
     title: 'Full-stack & integrations',
     description: 'I deliver features across the UI and backend, design API contracts, and integrate services. When a feature needs live updates, I connect them to the interface.',
-    technologies: ['Node.js', 'REST', 'GraphQL', 'OpenAPI', 'WebSocket'],
+    technologies: ['Node.js', 'GraphQL', 'OpenAPI', 'PostgreSQL', 'WebSocket'],
   },
   {
     key: 'quality-performance',
@@ -35,7 +35,7 @@ const expertise = [
     key: 'engineering-productivity',
     title: 'Engineering productivity',
     description: 'I improve the day-to-day developer experience by automating repeatable work, tuning CI/CD, and addressing technical debt that makes changes harder to ship.',
-    technologies: ['Git', 'Docker', 'CI/CD'],
+    technologies: ['GitHub Actions', 'Docker', 'Vite'],
   },
 ] as const;
 
