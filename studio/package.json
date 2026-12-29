@@ -21,7 +21,7 @@
   "dependencies": {
     "@sanity/code-input": "^8.0.3",
     "@sanity/table": "^4.0.3",
-    "@sanity/ui": "^4.2.1",
+    "@sanity/ui": "^4.4.17",
     "@sanity/vision": "7.1.0",
     "graphql": "^17.1.0",
     "react": "^19.3.1",
